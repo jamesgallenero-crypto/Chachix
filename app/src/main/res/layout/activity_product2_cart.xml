@@ -110,25 +110,25 @@
                 android:text="100ML" />
 
             <TextView
-                android:id="@+id/cart_size_50ml"
+                android:id="@+id/cart_size_15ml"
                 style="@style/PerfumeSizeOption"
                 android:layout_toEndOf="@id/cart_size_100ml"
                 android:layout_marginStart="8dp"
-                android:text="50ML" />
+                android:text="15ML" />
 
             <TextView
                 android:id="@+id/cart_size_30ml"
                 style="@style/PerfumeSizeOption"
-                android:layout_toEndOf="@id/cart_size_50ml"
+                android:layout_toEndOf="@id/cart_size_15ml"
                 android:layout_marginStart="8dp"
                 android:text="30ML" />
 
             <TextView
-                android:id="@+id/cart_size_15ml"
+                android:id="@+id/cart_size_10ml"
                 style="@style/PerfumeSizeOption"
                 android:layout_toEndOf="@id/cart_size_30ml"
                 android:layout_marginStart="8dp"
-                android:text="15ML" />
+                android:text="10ML" />
 
         </RelativeLayout>
 

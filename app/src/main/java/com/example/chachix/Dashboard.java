@@ -28,6 +28,7 @@ import java.util.ArrayList;
 import java.util.Locale;
 
 public class Dashboard extends AppCompatActivity {
+    private ChachixPhase3EBell phase3eBell;
 
     private EditText searchInput;
     private TextView customerName;
@@ -106,6 +107,9 @@ public class Dashboard extends AppCompatActivity {
         setupSearch();
         setupHeader();
         setupOffers();
+        // PHASE3E: reuse the existing header bell; preserve the entire dashboard layout.
+        phase3eBell = new ChachixPhase3EBell(this);
+        phase3eBell.install();
     }
 
     @Override
@@ -129,7 +133,9 @@ public class Dashboard extends AppCompatActivity {
             return;
         }
 
-        CartAccountGuard.ensureFor(this, user); // PHASE2
+        CartAccountGuard.ensureFor(this, user);
+        // PHASE3E: subscribe only while Dashboard is visible.
+        if (phase3eBell != null) phase3eBell.start(); // PHASE2
         listenToUserProfile(user);
     }
 
@@ -371,6 +377,8 @@ public class Dashboard extends AppCompatActivity {
 
     @Override
     protected void onStop() {
+        // PHASE3E: unsubscribe before leaving or switching accounts.
+        if (phase3eBell != null) phase3eBell.stop();
         if (profileListener != null) {
             profileListener.remove();
             profileListener = null;

@@ -230,6 +230,12 @@ public class payment extends AppCompatActivity {
         findViewById(R.id.payment_card_row).setOnClickListener(selectCard);
 
         gcashButton.setOnClickListener(selectGcash);
+        // PHASE1_STABILIZE_RADIOS_DISABLED: prevent card/GCash selection in the UI.
+        cardButton.setEnabled(false);
+        gcashButton.setEnabled(false);
+        cardButton.setAlpha(0.55f);
+        gcashButton.setAlpha(0.55f);
+
         findViewById(R.id.payment_gcash_row).setOnClickListener(selectGcash);
 
         findViewById(R.id.payment_delivery_card)
@@ -673,18 +679,12 @@ public class payment extends AppCompatActivity {
         placeOrderButton.setAlpha(enabled ? 1f : 0.5f);
     }
 
+        // PHASE1_STABILIZE_COD_ONLY: unavailable payment methods cannot be selected.
     private void selectPaymentMethod(String method) {
-        if (!"Cash on delivery".equals(method)
-                && !"Credit/debit card".equals(method)
-                && !"GCash".equals(method)) {
-            method = "Cash on delivery";
-        }
-
-        selectedMethod = method;
-
-        codButton.setChecked("Cash on delivery".equals(method));
-        cardButton.setChecked("Credit/debit card".equals(method));
-        gcashButton.setChecked("GCash".equals(method));
+        selectedMethod = "Cash on delivery";
+        codButton.setChecked(true);
+        cardButton.setChecked(false);
+        gcashButton.setChecked(false);
     }
 
     private void updateCardLabel() {
@@ -702,123 +702,10 @@ public class payment extends AppCompatActivity {
         }
     }
 
+        // PHASE1_STABILIZE_CARD_DISABLED: this school prototype never collects payment-card details.
     private void showCardDetailsDialog() {
-        if (isFinishing() || isDestroyed()) {
-            return;
-        }
-
-        if (cardDialog != null && cardDialog.isShowing()) {
-            return;
-        }
-
-        LinearLayout form = new LinearLayout(this);
-        form.setOrientation(LinearLayout.VERTICAL);
-        form.setPadding(dp(24), dp(8), dp(24), dp(8));
-
-        TextView explanation = new TextView(this);
-        explanation.setText(
-                "Scan your card or enter the details. "
-                        + "Check both fields before saving."
-        );
-        form.addView(explanation);
-
-        EditText numberInput = new EditText(this);
-        numberInput.setHint("Card number");
-        numberInput.setInputType(InputType.TYPE_CLASS_NUMBER);
-        numberInput.setSingleLine(true);
-        numberInput.setText(cardNumber);
-        numberInput.setSaveEnabled(false);
-        form.addView(numberInput);
-
-        EditText expiryInput = new EditText(this);
-        expiryInput.setHint("Expiry date (MM/YY)");
-        expiryInput.setInputType(
-                InputType.TYPE_CLASS_DATETIME
-                        | InputType.TYPE_DATETIME_VARIATION_DATE
-        );
-        expiryInput.setSingleLine(true);
-        expiryInput.setText(cardExpiry);
-        expiryInput.setSaveEnabled(false);
-        form.addView(expiryInput);
-
-        AlertDialog dialog = new ChachixPopups.Builder(this)
-                .setTitle("Credit/debit card")
-                .setView(form)
-                .setPositiveButton("Save details", null)
-                .setNeutralButton("Scan card", null)
-                .setNegativeButton("Cancel", null)
-                .create();
-
-        cardDialog = dialog;
-
-        dialog.setOnShowListener(ignored -> {
-            dialog.getButton(AlertDialog.BUTTON_POSITIVE)
-                    .setOnClickListener(view -> {
-                        String number = numberInput.getText()
-                                .toString().trim();
-
-                        String expiry = expiryInput.getText()
-                                .toString().replaceAll("\\s", "");
-
-                        if (!CardScannerActivity.isValidCardNumber(number)) {
-                            numberInput.setError("Check the card number");
-                            numberInput.requestFocus();
-                            return;
-                        }
-
-                        if (!isValidCardExpiry(expiry)) {
-                            expiryInput.setError(
-                                    "Enter a current or future date as MM/YY"
-                            );
-                            expiryInput.requestFocus();
-                            return;
-                        }
-
-                        cardNumber = number.replaceAll("[ -]", "");
-                        cardExpiry = expiry;
-                        cardDetailsConfirmed = true;
-
-                        updateCardLabel();
-                        dialog.dismiss();
-                    });
-
-            dialog.getButton(AlertDialog.BUTTON_NEUTRAL)
-                    .setOnClickListener(view -> {
-                        cardNumber = numberInput.getText()
-                                .toString().trim();
-
-                        cardExpiry = expiryInput.getText()
-                                .toString().trim();
-
-                        cardDetailsConfirmed = false;
-
-                        updateCardLabel();
-                        dialog.dismiss();
-
-                        try {
-                            cardScannerLauncher.launch(
-                                    new Intent(
-                                            payment.this,
-                                            CardScannerActivity.class
-                                    )
-                            );
-                        } catch (android.content.ActivityNotFoundException e) {
-                            Toast.makeText(
-                                    payment.this,
-                                    "Register CardScannerActivity in the manifest.",
-                                    Toast.LENGTH_LONG
-                            ).show();
-                        }
-                    });
-        });
-
-        dialog.setOnDismissListener(ignored -> {
-            if (cardDialog == dialog) {
-                cardDialog = null;
-            }
-        });
-
-        dialog.show();
+        Toast.makeText(this, "Card payments are unavailable. Use Cash on Delivery.",
+                Toast.LENGTH_LONG).show();
     }
 
     private boolean isValidCardExpiry(String expiry) {

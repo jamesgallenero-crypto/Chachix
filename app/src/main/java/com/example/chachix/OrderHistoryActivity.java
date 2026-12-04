@@ -273,6 +273,20 @@ public class OrderHistoryActivity extends AppCompatActivity {
         TextView details = text("View details ›", 13, PINK, true);
         details.setPadding(0, dp(10), 0, 0);
         card.addView(details);
+        // PHASE3D: review only delivered purchases; no changes to COD/cancellation.
+        if ("delivered".equals(order.getString("status"))) {
+            TextView rate = text("â˜… Rate purchased perfumes  â€º", 13, PINK, true);
+            rate.setPadding(0, dp(11), 0, dp(6));
+            rate.setOnClickListener(view -> startActivity(
+                    ChachixPhase3DReviews.forOrder(this, id)));
+            card.addView(rate);
+        }
+        // PHASE3C: Track opens a separate read-only screen; existing details/cancel stay unchanged.
+        TextView tracking = text("Track order status and history  â€º", 13, PINK, true);
+        tracking.setPadding(0, dp(12), 0, dp(6));
+        tracking.setOnClickListener(view -> startActivity(
+                ChachixOrderTrackingActivity.forOrder(this, id)));
+        card.addView(tracking);
         card.setOnClickListener(view -> showDetails(order));
         return card;
     }

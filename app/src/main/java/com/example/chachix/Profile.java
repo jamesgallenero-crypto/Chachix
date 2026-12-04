@@ -154,63 +154,8 @@ public class Profile extends AppCompatActivity {
         findViewById(R.id.view_wishlist).setOnClickListener(view ->
                 openScreen(wishlist_product.class)
         );
-
-        int[] cardIds = {
-                R.id.wishlist_one,
-                R.id.wishlist_two,
-                R.id.wishlist_three,
-                R.id.wishlist_four
-        };
-
-        for (int cardId : cardIds) {
-            View card = findViewById(cardId);
-
-            // Search inside each included card because its child IDs repeat.
-            TextView title = card.findViewById(R.id.product_name);
-            View image = card.findViewById(R.id.product_image);
-            View favorite = card.findViewById(R.id.product_favorite);
-            View addButton = card.findViewById(R.id.add_to_cart);
-
-            View.OnClickListener openProduct = view -> {
-                int product = getProductNumber(title.getText().toString());
-
-                if (product == 0) {
-                    openScreen(activity_perfumes.class);
-                } else {
-                    openScreen(getProductScreen(product));
-                }
-            };
-
-            card.setOnClickListener(openProduct);
-            title.setOnClickListener(openProduct);
-            image.setOnClickListener(openProduct);
-
-            addButton.setOnClickListener(view -> {
-                int product = getProductNumber(title.getText().toString());
-
-                if (product == 0) {
-                    Toast.makeText(
-                            Profile.this,
-                            "Open the catalog to select this product",
-                            Toast.LENGTH_SHORT
-                    ).show();
-                    return;
-                }
-
-                showCartPopup(product);
-            });
-
-            favorite.setOnClickListener(view ->
-                    new ChachixPopups.Builder(Profile.this)
-                            .setTitle("Remove from wishlist?")
-                            .setMessage(title.getText())
-                            .setPositiveButton("Remove", (dialog, which) ->
-                                    card.setVisibility(View.GONE)
-                            )
-                            .setNegativeButton("Cancel", null)
-                            .show()
-            );
-        }
+        // PHASE3A: render the current account's real Firestore favorites.
+        ChachixWishlist.bindProfilePreview(this);
     }
 
     private int getProductNumber(String title) {

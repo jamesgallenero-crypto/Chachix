@@ -46,6 +46,10 @@ public class activity_perfumes extends AppCompatActivity {
 
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_perfumes);
+        // PHASE3B: client-side filters + read-only Firestore catalog listener.
+        ChachixCatalogPhase3B.install(this);
+        // PHASE3D: replace placeholder star counts with read-only Firestore averages.
+        ChachixPhase3DRatings.bindCatalog(this);
 
         if (getSupportActionBar() != null) {
             getSupportActionBar().hide();

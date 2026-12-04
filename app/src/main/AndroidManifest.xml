@@ -155,9 +155,7 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
-        <activity
-            android:name=".CardScannerActivity"
-            android:exported="false" />
+        <activity android:name=".CardScannerActivity" android:exported="false" android:enabled="false" />
 
         <activity
             android:name=".Admin_dashboard"
@@ -170,6 +168,21 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
+            <!-- PHASE3C: customer order tracker (read-only Firestore screen) -->
+        <activity
+            android:name=".ChachixOrderTrackingActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+            <!-- PHASE3D: verified-purchase reviews; authenticated Firestore access -->
+        <activity
+            android:name=".ChachixPhase3DReviews"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+            <!-- PHASE3E: private customer notifications; no background push -->
+        <activity
+            android:name=".ChachixPhase3ENotificationsActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

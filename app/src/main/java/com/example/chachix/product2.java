@@ -26,21 +26,10 @@ public class product2 extends AppCompatActivity {
     private int selectedSizeIndex = 0;
     private int selectedCartSizeIndex = 0;
 
-    private final String[] sizes = {
-            "100ML", "15ML", "30ML", "10ML"
-    };
-
-    private final int[] prices = {
-            399, 252, 200, 136
-    };
-
-    private final String[] cartSizes = {
-            "100ML", "50ML", "30ML", "15ML"
-    };
-
-    private final int[] cartPrices = {
-            399, 224, 200, 136
-    };
+    private final String[] sizes = {"100ML", "15ML", "30ML", "10ML"};
+    private final int[] prices = {399, 252, 200, 136};
+    private final String[] cartSizes = sizes.clone();
+    private final int[] cartPrices = prices.clone();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -48,6 +37,9 @@ public class product2 extends AppCompatActivity {
 
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_product2);
+        // PHASE3D: read-only live review badge in the existing photo card.
+        ChachixPhase3DRatings.bindProduct(this, "scentricity");
+        ChachixWishlist.bindFavorite(this, "scentricity");
 
         if (getSupportActionBar() != null) {
             getSupportActionBar().hide();
@@ -195,9 +187,9 @@ public class product2 extends AppCompatActivity {
 
         TextView[] sizeButtons = {
                 dialog.findViewById(R.id.cart_size_100ml),
-                dialog.findViewById(R.id.cart_size_50ml),
+                dialog.findViewById(R.id.cart_size_15ml),
                 dialog.findViewById(R.id.cart_size_30ml),
-                dialog.findViewById(R.id.cart_size_15ml)
+                dialog.findViewById(R.id.cart_size_10ml)
         };
 
         for (int i = 0; i < sizeButtons.length; i++) {

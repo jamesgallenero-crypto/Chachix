@@ -260,7 +260,28 @@ public class MainActivity extends AppCompatActivity {
                     AutofillManager autofill = getSystemService(AutofillManager.class);
                     if (autofill != null) autofill.commit();
                 }
-                openDashboard();
+                // CHACHIX_ADMIN_ROUTE_ROLE_FALLBACK
+                // A trusted Auth custom claim takes priority. Existing school
+                // profiles can still route to the admin *screen* using role.
+                boolean isAdminByClaim = Boolean.TRUE.equals(
+                        tokenTask.getResult().getClaims().get("admin"));
+                if (isAdminByClaim) {
+                    openDashboard(true);
+                } else {
+                    com.google.firebase.firestore.FirebaseFirestore.getInstance()
+                            .collection("users")
+                            .document(user.getUid())
+                            .get()
+                            .addOnCompleteListener(this, profileTask -> {
+                                if (!profileTask.isSuccessful()
+                                        || profileTask.getResult() == null) {
+                                    endInvalidSession("Could not verify account role. Check your connection and Firestore rules.");
+                                    return;
+                                }
+                                String role = profileTask.getResult().getString("role");
+                                openDashboard("admin".equalsIgnoreCase(role));
+                            });
+                }
             });
         });
     }
@@ -272,8 +293,9 @@ public class MainActivity extends AppCompatActivity {
         Toast.makeText(this, message, Toast.LENGTH_LONG).show();
     }
 
-    private void openDashboard() {
-        Intent intent = new Intent(MainActivity.this, Dashboard.class);
+    private void openDashboard(boolean isAdmin) {
+        Intent intent = new Intent(MainActivity.this,
+                isAdmin ? Admin_dashboard.class : Dashboard.class);
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(intent);
         finish();
