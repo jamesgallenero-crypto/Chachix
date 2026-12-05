@@ -39,6 +39,7 @@ public class product1 extends AppCompatActivity {
 
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_product1);
+        ChachixPhase5CLiveUi.bindProduct(this, "richy");
         // PHASE3D: read-only live review badge in the existing photo card.
         ChachixPhase3DRatings.bindProduct(this, "richy");
         ChachixWishlist.bindFavorite(this, "richy");

@@ -1,729 +1,185 @@
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/main"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="#FFF7FA">
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/main" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#FFFAF7">
 
-    <ScrollView
-        android:id="@+id/perfumes_scroll"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_above="@id/perfumes_navigation"
-        android:fillViewport="true"
-        android:clipToPadding="false"
-        android:scrollbars="none">
+    <ScrollView android:id="@+id/perfumes_scroll" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_above="@id/perfumes_navigation" android:fillViewport="true" android:clipToPadding="false" android:scrollbars="none">
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:paddingStart="16dp"
-            android:paddingTop="14dp"
-            android:paddingEnd="16dp"
-            android:paddingBottom="32dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingStart="16dp" android:paddingTop="14dp" android:paddingEnd="16dp" android:paddingBottom="32dp">
 
-            <RelativeLayout
-                android:id="@+id/perfumes_header"
-                android:layout_width="match_parent"
-                android:layout_height="132dp"
-                android:background="@drawable/perfumes_ui_header"
-                android:padding="16dp">
+            <RelativeLayout android:id="@+id/perfumes_header" android:layout_width="match_parent" android:layout_height="140dp" android:background="@drawable/atelier_hero" android:padding="16dp">
 
-                <ImageButton
-                    android:id="@+id/perfumes_back"
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
-                    android:layout_alignParentStart="true"
-                    android:layout_alignParentTop="true"
-                    android:background="@drawable/perfumes_ui_circle"
-                    android:contentDescription="Go back"
-                    android:padding="13dp"
-                    android:src="@drawable/ic_back"
-                    app:tint="#B94069" />
+                <ImageButton android:id="@+id/perfumes_back" android:layout_width="44dp" android:layout_height="44dp" android:layout_alignParentStart="true" android:layout_alignParentTop="true" android:background="@drawable/perfumes_ui_circle" android:contentDescription="Go back" android:padding="13dp" android:src="@drawable/ic_back" app:tint="#B94069" />
 
-                <TextView
-                    android:id="@+id/perfumes_brand"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_centerHorizontal="true"
-                    android:layout_marginTop="8dp"
-                    android:fontFamily="serif"
-                    android:text="ChaChix"
-                    android:textColor="#7E2945"
-                    android:textSize="30sp"
-                    android:textStyle="bold" />
+                <TextView android:id="@+id/perfumes_brand" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerHorizontal="true" android:layout_marginTop="8dp" android:fontFamily="serif" android:text="ChaChix" android:textColor="#7E2945" android:textSize="30sp" android:textStyle="bold" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@id/perfumes_brand"
-                    android:layout_centerHorizontal="true"
-                    android:letterSpacing="0.25"
-                    android:text="SCENTS"
-                    android:textColor="#AE5874"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_below="@id/perfumes_brand" android:layout_centerHorizontal="true" android:letterSpacing="0.25" android:text="SCENTS" android:textColor="#AE5874" android:textSize="12sp" android:textStyle="bold" />
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentBottom="true"
-                    android:gravity="center"
-                    android:text="Find the fragrance that feels like you"
-                    android:textColor="#87606F"
-                    android:textSize="12sp" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true" android:gravity="center" android:text="Find the fragrance that feels like you" android:textColor="#87606F" android:textSize="12sp" />
 
             </RelativeLayout>
 
-            <TextView
-                android:id="@+id/perfumes_title"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="22dp"
-                android:fontFamily="serif"
-                android:text="Explore perfumes"
-                android:textColor="#702B47"
-                android:textSize="25sp"
-                android:textStyle="bold" />
+            <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/atelier_catalog_intro" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:background="@drawable/atelier_visible_catalog" android:padding="18dp" android:orientation="vertical" android:visibility="gone">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="THE SIGNATURE COLLECTION" android:textColor="#9E4865" android:textSize="10sp" android:textStyle="bold" android:letterSpacing="0.12" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="Find the fragrance that feels like you." android:fontFamily="serif" android:textStyle="bold" android:textSize="21sp" android:textColor="#4E3041" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="Five distinct perfumes. Explore your favorite below." android:textSize="12sp" android:textColor="#806574" />
+</LinearLayout><LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/phase5c_catalog_intro" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="17dp" android:background="@drawable/phase5c_catalog_hero_bg" android:orientation="horizontal" android:gravity="center_vertical" android:padding="16dp">
+   <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+     <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="THE CHACHIX COLLECTION" android:letterSpacing="0.1" android:textColor="#9D3E62" android:textSize="10sp" android:textStyle="bold" />
+     <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="7dp" android:fontFamily="serif" android:text="Discover five signature scents" android:textColor="#4B2A3B" android:textSize="21sp" />
+     <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Check live stock, choose a size and explore verified reviews." android:textColor="#795765" android:textSize="11sp" />
+   </LinearLayout>
+   <ImageView android:layout_width="84dp" android:layout_height="116dp" android:layout_marginStart="6dp" android:src="@drawable/product1" android:scaleType="fitCenter" android:contentDescription="Scentricity perfume" />
+</LinearLayout><TextView android:id="@+id/perfumes_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="21dp" android:fontFamily="serif" android:text="Explore our perfumes" android:textColor="#482C3B" android:textSize="25sp" android:textStyle="bold" />
 
-            <TextView
-                android:id="@+id/perfumes_subtitle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="Leave a trace they'll remember"
-                android:textColor="#9C7B89"
-                android:textSize="13sp" />
+            <TextView android:id="@+id/perfumes_subtitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Your next signature scent starts here" android:textColor="#8B7380" android:textSize="13sp" />
 
-            <androidx.appcompat.widget.AppCompatEditText
-                android:id="@+id/perfumes_search"
-                android:layout_width="match_parent"
-                android:layout_height="54dp"
-                android:layout_marginTop="20dp"
-                android:background="@drawable/perfumes_ui_search"
-                android:backgroundTint="@null"
-                android:drawableStart="@android:drawable/ic_menu_search"
-                android:drawablePadding="12dp"
-                android:drawableTint="#D3537D"
-                android:hint="Search your favorite perfume"
-                android:imeOptions="actionSearch"
-                android:inputType="text"
-                android:paddingStart="16dp"
-                android:paddingEnd="16dp"
-                android:singleLine="true"
-                android:textColor="#412A36"
-                android:textColorHint="#A18A95"
-                android:textSize="14sp" />
+            <androidx.appcompat.widget.AppCompatEditText android:id="@+id/perfumes_search" android:layout_width="match_parent" android:layout_height="54dp" android:layout_marginTop="14dp" android:background="@drawable/phase5c_search" android:backgroundTint="@null" android:drawableStart="@android:drawable/ic_menu_search" android:drawablePadding="12dp" android:drawableTint="#D3537D" android:hint="Search your favorite perfume" android:imeOptions="actionSearch" android:inputType="text" android:paddingStart="16dp" android:paddingEnd="16dp" android:singleLine="true" android:textColor="#412A36" android:textColorHint="#A18A95" android:textSize="14sp" android:minHeight="50dp" android:contentDescription="Search and filter perfumes" />
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="22dp"
-                android:layout_marginBottom="12dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="22dp" android:layout_marginBottom="12dp" android:gravity="center_vertical" android:orientation="horizontal">
 
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Our fragrances"
-                    android:textColor="#6D3047"
-                    android:textSize="18sp"
-                    android:textStyle="bold" />
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Our fragrances" android:textColor="#6D3047" android:textSize="18sp" android:textStyle="bold" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="5 scents"
-                    android:textColor="#B4617F"
-                    android:textSize="12sp" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="5 scents" android:textColor="#B4617F" android:textSize="12sp" />
 
             </LinearLayout>
 
-            <RelativeLayout
-                android:id="@+id/perfumes_grid"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+            <TextView xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/atelier_catalog_strip" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:layout_marginBottom="14dp" android:background="@drawable/atelier_visible_strip" android:gravity="center" android:padding="11dp" android:text="✦  CHACHIX SCENTS     •     COD AVAILABLE" android:textStyle="bold" android:textSize="10sp" android:textColor="#703E52" android:visibility="gone" /><RelativeLayout android:id="@+id/perfumes_grid" android:layout_width="match_parent" android:layout_height="wrap_content">
 
-                <View
-                    android:id="@+id/perfumes_grid_center"
-                    android:layout_width="1dp"
-                    android:layout_height="1dp"
-                    android:layout_centerHorizontal="true"
-                    android:visibility="gone" />
+                <View android:id="@+id/perfumes_grid_center" android:layout_width="1dp" android:layout_height="1dp" android:layout_centerHorizontal="true" android:visibility="gone" />
 
-                <View
-                    android:id="@+id/perfumes_second_row_anchor"
-                    android:layout_width="1dp"
-                    android:layout_height="1dp"
-                    android:visibility="gone" />
+                <View android:id="@+id/perfumes_second_row_anchor" android:layout_width="1dp" android:layout_height="1dp" android:visibility="gone" />
 
-                <View
-                    android:id="@+id/perfumes_third_row_anchor"
-                    android:layout_width="1dp"
-                    android:layout_height="1dp"
-                    android:visibility="gone" />
+                <View android:id="@+id/perfumes_third_row_anchor" android:layout_width="1dp" android:layout_height="1dp" android:visibility="gone" />
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
 
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
 
-                        <RelativeLayout
-                            android:id="@+id/scentricity_card"
-                            android:layout_width="0dp"
-                            android:layout_height="278dp"
-                            android:layout_weight="1"
-                            android:layout_marginEnd="6dp"
-                            android:background="@drawable/perfumes_ui_card"
-                            android:clickable="true"
-                            android:focusable="true"
-                            android:padding="10dp">
+                        <RelativeLayout android:id="@+id/scentricity_card" android:layout_width="0dp" android:layout_height="278dp" android:layout_weight="1" android:layout_marginEnd="6dp" android:background="@drawable/p5f_card" android:clickable="true" android:focusable="true" android:padding="10dp" android:foreground="@drawable/p5f_touch_feedback">
 
-                            <ImageView
-                                android:id="@+id/scentricity_photo"
-                                android:layout_width="match_parent"
-                                android:layout_height="150dp"
-                                android:layout_alignParentTop="true"
-                                android:background="@drawable/perfumes_ui_image"
-                                android:contentDescription="Scentricity perfume"
-                                android:padding="5dp"
-                                android:scaleType="fitCenter"
-                                android:src="@drawable/product1" />
+                            <ImageView android:id="@+id/scentricity_photo" android:layout_width="match_parent" android:layout_height="146dp" android:layout_alignParentTop="true" android:background="@drawable/p5f_photo_frame" android:contentDescription="Scentricity perfume" android:padding="6dp" android:scaleType="fitCenter" android:src="@drawable/product1" />
 
-                            <TextView
-                                android:id="@+id/scentricity_title"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_below="@id/scentricity_photo"
-                                android:layout_marginTop="9dp"
-                                android:ellipsize="end"
-                                android:maxLines="1"
-                                android:text="Scentricity"
-                                android:textColor="#442939"
-                                android:textSize="15sp"
-                                android:textStyle="bold" />
+                            <TextView android:id="@+id/scentricity_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@id/scentricity_photo" android:layout_marginTop="9dp" android:ellipsize="end" android:maxLines="1" android:text="Scentricity" android:textColor="#472B3D" android:textSize="14sp" android:textStyle="bold" />
 
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_below="@id/scentricity_title"
-                                android:layout_marginTop="3dp"
-                                android:text="Eau de Parfum · 50ml"
-                                android:textColor="#9B8991"
-                                android:textSize="11sp" />
+                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@id/scentricity_title" android:layout_marginTop="3dp" android:text="Eau de Parfum · 50ml" android:textColor="#9B8991" android:textSize="11sp" />
 
-                            <TextView
-                                android:id="@+id/scentricity_price"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_alignParentBottom="true"
-                                android:layout_marginBottom="25dp"
-                                android:text="₱499"
-                                android:textColor="#DE4773"
-                                android:textSize="17sp"
-                                android:textStyle="bold" />
+                            <TextView android:id="@+id/scentricity_price" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentBottom="true" android:layout_marginBottom="25dp" android:text="Checking…" android:textColor="#A53F61" android:textSize="15sp" android:textStyle="bold" />
 
-                            <TextView
-                                android:id="@+id/scentricity_offer"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_alignParentEnd="true"
-                                android:layout_alignBottom="@id/scentricity_price"
-                                android:background="@drawable/perfumes_ui_badge"
-                                android:padding="4dp"
-                                android:text="20% oil"
-                                android:textColor="#C0476B"
-                                android:textSize="10sp"
-                                android:textStyle="bold" />
+                            <TextView android:id="@+id/scentricity_offer" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_alignBottom="@id/scentricity_price" android:background="@drawable/perfumes_ui_badge" android:padding="4dp" android:text="20% oil" android:textColor="#C0476B" android:textSize="10sp" android:textStyle="bold" />
 
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_alignParentBottom="true"
-                                android:text="★ 5.0 · 5.2K sold"
-                                android:textColor="#927E89"
-                                android:textSize="10sp" />
+                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true" android:text="★ Checking verified reviews…" android:textColor="#927E89" android:textSize="10sp" />
 
-                        </RelativeLayout>
+                        <TextView xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/atelier_card_serial_scentricity" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_alignParentTop="true" android:layout_marginTop="16dp" android:layout_marginEnd="16dp" android:background="@drawable/atelier_visible_photo_tag" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="5dp" android:paddingBottom="5dp" android:text="01 / 05" android:textColor="#744156" android:textStyle="bold" android:textSize="9sp" /></RelativeLayout>
 
-                        <RelativeLayout
-                            android:id="@+id/richy_card"
-                            android:layout_width="0dp"
-                            android:layout_height="278dp"
-                            android:layout_weight="1"
-                            android:layout_marginStart="6dp"
-                            android:background="@drawable/perfumes_ui_card"
-                            android:clickable="true"
-                            android:focusable="true"
-                            android:padding="10dp">
+                        <RelativeLayout android:id="@+id/richy_card" android:layout_width="0dp" android:layout_height="278dp" android:layout_weight="1" android:layout_marginStart="6dp" android:background="@drawable/p5f_card" android:clickable="true" android:focusable="true" android:padding="10dp" android:foreground="@drawable/p5f_touch_feedback">
 
-                            <ImageView
-                                android:id="@+id/richy_photo"
-                                android:layout_width="match_parent"
-                                android:layout_height="150dp"
-                                android:layout_alignParentTop="true"
-                                android:background="@drawable/perfumes_ui_image"
-                                android:contentDescription="Richy perfume"
-                                android:padding="5dp"
-                                android:scaleType="fitCenter"
-                                android:src="@drawable/product2" />
+                            <ImageView android:id="@+id/richy_photo" android:layout_width="match_parent" android:layout_height="146dp" android:layout_alignParentTop="true" android:background="@drawable/p5f_photo_frame" android:contentDescription="Richy perfume" android:padding="6dp" android:scaleType="fitCenter" android:src="@drawable/product2" />
 
-                            <TextView
-                                android:id="@+id/richy_title"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_below="@id/richy_photo"
-                                android:layout_marginTop="9dp"
-                                android:ellipsize="end"
-                                android:maxLines="1"
-                                android:text="Richy"
-                                android:textColor="#442939"
-                                android:textSize="15sp"
-                                android:textStyle="bold" />
+                            <TextView android:id="@+id/richy_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@id/richy_photo" android:layout_marginTop="9dp" android:ellipsize="end" android:maxLines="1" android:text="Richy" android:textColor="#472B3D" android:textSize="14sp" android:textStyle="bold" />
 
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_below="@id/richy_title"
-                                android:layout_marginTop="3dp"
-                                android:text="Eau de Parfum · 50ml"
-                                android:textColor="#9B8991"
-                                android:textSize="11sp" />
+                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@id/richy_title" android:layout_marginTop="3dp" android:text="Eau de Parfum · 50ml" android:textColor="#9B8991" android:textSize="11sp" />
 
-                            <TextView
-                                android:id="@+id/richy_price"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_alignParentBottom="true"
-                                android:layout_marginBottom="25dp"
-                                android:text="₱499"
-                                android:textColor="#DE4773"
-                                android:textSize="17sp"
-                                android:textStyle="bold" />
+                            <TextView android:id="@+id/richy_price" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentBottom="true" android:layout_marginBottom="25dp" android:text="Checking…" android:textColor="#A53F61" android:textSize="15sp" android:textStyle="bold" />
 
-                            <TextView
-                                android:id="@+id/richy_offer"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_alignParentEnd="true"
-                                android:layout_alignBottom="@id/richy_price"
-                                android:background="@drawable/perfumes_ui_badge"
-                                android:padding="4dp"
-                                android:text="20% oil"
-                                android:textColor="#C0476B"
-                                android:textSize="10sp"
-                                android:textStyle="bold" />
+                            <TextView android:id="@+id/richy_offer" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_alignBottom="@id/richy_price" android:background="@drawable/perfumes_ui_badge" android:padding="4dp" android:text="20% oil" android:textColor="#C0476B" android:textSize="10sp" android:textStyle="bold" />
 
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_alignParentBottom="true"
-                                android:text="★ 5.0 · 5.2K sold"
-                                android:textColor="#927E89"
-                                android:textSize="10sp" />
+                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true" android:text="★ Checking verified reviews…" android:textColor="#927E89" android:textSize="10sp" />
 
-                        </RelativeLayout>
+                        <TextView xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/atelier_card_serial_richy" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_alignParentTop="true" android:layout_marginTop="16dp" android:layout_marginEnd="16dp" android:background="@drawable/atelier_visible_photo_tag" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="5dp" android:paddingBottom="5dp" android:text="02 / 05" android:textColor="#744156" android:textStyle="bold" android:textSize="9sp" /></RelativeLayout>
 
                     </LinearLayout>
 
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:orientation="horizontal">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal">
 
-                        <RelativeLayout
-                            android:id="@+id/luminous_card"
-                            android:layout_width="0dp"
-                            android:layout_height="278dp"
-                            android:layout_weight="1"
-                            android:layout_marginEnd="6dp"
-                            android:background="@drawable/perfumes_ui_card"
-                            android:clickable="true"
-                            android:focusable="true"
-                            android:padding="10dp">
+                        <RelativeLayout android:id="@+id/luminous_card" android:layout_width="0dp" android:layout_height="278dp" android:layout_weight="1" android:layout_marginEnd="6dp" android:background="@drawable/p5f_card" android:clickable="true" android:focusable="true" android:padding="10dp" android:foreground="@drawable/p5f_touch_feedback">
 
-                            <ImageView
-                                android:id="@+id/luminous_photo"
-                                android:layout_width="match_parent"
-                                android:layout_height="150dp"
-                                android:layout_alignParentTop="true"
-                                android:background="@drawable/perfumes_ui_image"
-                                android:contentDescription="Luminous perfume"
-                                android:padding="5dp"
-                                android:scaleType="fitCenter"
-                                android:src="@drawable/product3" />
+                            <ImageView android:id="@+id/luminous_photo" android:layout_width="match_parent" android:layout_height="146dp" android:layout_alignParentTop="true" android:background="@drawable/p5f_photo_frame" android:contentDescription="Luminous perfume" android:padding="6dp" android:scaleType="fitCenter" android:src="@drawable/product3" />
 
-                            <TextView
-                                android:id="@+id/luminous_title"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_below="@id/luminous_photo"
-                                android:layout_marginTop="9dp"
-                                android:ellipsize="end"
-                                android:maxLines="1"
-                                android:text="Luminous"
-                                android:textColor="#442939"
-                                android:textSize="15sp"
-                                android:textStyle="bold" />
+                            <TextView android:id="@+id/luminous_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@id/luminous_photo" android:layout_marginTop="9dp" android:ellipsize="end" android:maxLines="1" android:text="Luminous" android:textColor="#472B3D" android:textSize="14sp" android:textStyle="bold" />
 
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_below="@id/luminous_title"
-                                android:layout_marginTop="3dp"
-                                android:text="Eau de Parfum · 50ml"
-                                android:textColor="#9B8991"
-                                android:textSize="11sp" />
+                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@id/luminous_title" android:layout_marginTop="3dp" android:text="Eau de Parfum · 50ml" android:textColor="#9B8991" android:textSize="11sp" />
 
-                            <TextView
-                                android:id="@+id/luminous_price"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_alignParentBottom="true"
-                                android:layout_marginBottom="25dp"
-                                android:text="₱499"
-                                android:textColor="#DE4773"
-                                android:textSize="17sp"
-                                android:textStyle="bold" />
+                            <TextView android:id="@+id/luminous_price" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentBottom="true" android:layout_marginBottom="25dp" android:text="Checking…" android:textColor="#A53F61" android:textSize="15sp" android:textStyle="bold" />
 
-                            <TextView
-                                android:id="@+id/luminous_offer"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_alignParentEnd="true"
-                                android:layout_alignBottom="@id/luminous_price"
-                                android:background="@drawable/perfumes_ui_badge"
-                                android:padding="4dp"
-                                android:text="20% oil"
-                                android:textColor="#C0476B"
-                                android:textSize="10sp"
-                                android:textStyle="bold" />
+                            <TextView android:id="@+id/luminous_offer" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_alignBottom="@id/luminous_price" android:background="@drawable/perfumes_ui_badge" android:padding="4dp" android:text="20% oil" android:textColor="#C0476B" android:textSize="10sp" android:textStyle="bold" />
 
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_alignParentBottom="true"
-                                android:text="★ 5.0 · 5.2K sold"
-                                android:textColor="#927E89"
-                                android:textSize="10sp" />
+                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true" android:text="★ Checking verified reviews…" android:textColor="#927E89" android:textSize="10sp" />
 
-                        </RelativeLayout>
+                        <TextView xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/atelier_card_serial_luminous" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_alignParentTop="true" android:layout_marginTop="16dp" android:layout_marginEnd="16dp" android:background="@drawable/atelier_visible_photo_tag" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="5dp" android:paddingBottom="5dp" android:text="03 / 05" android:textColor="#744156" android:textStyle="bold" android:textSize="9sp" /></RelativeLayout>
 
-                        <RelativeLayout
-                            android:id="@+id/kelsey_card"
-                            android:layout_width="0dp"
-                            android:layout_height="278dp"
-                            android:layout_weight="1"
-                            android:layout_marginStart="6dp"
-                            android:background="@drawable/perfumes_ui_card"
-                            android:clickable="true"
-                            android:focusable="true"
-                            android:padding="10dp">
+                        <RelativeLayout android:id="@+id/kelsey_card" android:layout_width="0dp" android:layout_height="278dp" android:layout_weight="1" android:layout_marginStart="6dp" android:background="@drawable/p5f_card" android:clickable="true" android:focusable="true" android:padding="10dp" android:foreground="@drawable/p5f_touch_feedback">
 
-                            <ImageView
-                                android:id="@+id/kelsey_photo"
-                                android:layout_width="match_parent"
-                                android:layout_height="150dp"
-                                android:layout_alignParentTop="true"
-                                android:background="@drawable/perfumes_ui_image"
-                                android:contentDescription="Kelsey perfume"
-                                android:padding="5dp"
-                                android:scaleType="fitCenter"
-                                android:src="@drawable/product4" />
+                            <ImageView android:id="@+id/kelsey_photo" android:layout_width="match_parent" android:layout_height="146dp" android:layout_alignParentTop="true" android:background="@drawable/p5f_photo_frame" android:contentDescription="Kelsey perfume" android:padding="6dp" android:scaleType="fitCenter" android:src="@drawable/product4" />
 
-                            <TextView
-                                android:id="@+id/kelsey_title"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_below="@id/kelsey_photo"
-                                android:layout_marginTop="9dp"
-                                android:ellipsize="end"
-                                android:maxLines="1"
-                                android:text="Kelsey"
-                                android:textColor="#442939"
-                                android:textSize="15sp"
-                                android:textStyle="bold" />
+                            <TextView android:id="@+id/kelsey_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@id/kelsey_photo" android:layout_marginTop="9dp" android:ellipsize="end" android:maxLines="1" android:text="Kelsey" android:textColor="#472B3D" android:textSize="14sp" android:textStyle="bold" />
 
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_below="@id/kelsey_title"
-                                android:layout_marginTop="3dp"
-                                android:text="Eau de Parfum · 50ml"
-                                android:textColor="#9B8991"
-                                android:textSize="11sp" />
+                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@id/kelsey_title" android:layout_marginTop="3dp" android:text="Eau de Parfum · 50ml" android:textColor="#9B8991" android:textSize="11sp" />
 
-                            <TextView
-                                android:id="@+id/kelsey_price"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_alignParentBottom="true"
-                                android:layout_marginBottom="25dp"
-                                android:text="₱499"
-                                android:textColor="#DE4773"
-                                android:textSize="17sp"
-                                android:textStyle="bold" />
+                            <TextView android:id="@+id/kelsey_price" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentBottom="true" android:layout_marginBottom="25dp" android:text="Checking…" android:textColor="#A53F61" android:textSize="15sp" android:textStyle="bold" />
 
-                            <TextView
-                                android:id="@+id/kelsey_offer"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_alignParentEnd="true"
-                                android:layout_alignBottom="@id/kelsey_price"
-                                android:background="@drawable/perfumes_ui_badge"
-                                android:padding="4dp"
-                                android:text="20% oil"
-                                android:textColor="#C0476B"
-                                android:textSize="10sp"
-                                android:textStyle="bold" />
+                            <TextView android:id="@+id/kelsey_offer" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_alignBottom="@id/kelsey_price" android:background="@drawable/perfumes_ui_badge" android:padding="4dp" android:text="20% oil" android:textColor="#C0476B" android:textSize="10sp" android:textStyle="bold" />
 
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_alignParentBottom="true"
-                                android:text="★ 5.0 · 5.2K sold"
-                                android:textColor="#927E89"
-                                android:textSize="10sp" />
+                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true" android:text="★ Checking verified reviews…" android:textColor="#927E89" android:textSize="10sp" />
 
-                        </RelativeLayout>
+                        <TextView xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/atelier_card_serial_kelsey" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_alignParentTop="true" android:layout_marginTop="16dp" android:layout_marginEnd="16dp" android:background="@drawable/atelier_visible_photo_tag" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="5dp" android:paddingBottom="5dp" android:text="04 / 05" android:textColor="#744156" android:textStyle="bold" android:textSize="9sp" /></RelativeLayout>
 
                     </LinearLayout>
 
-                    <RelativeLayout
-                        android:id="@+id/candice_card"
-                        android:layout_width="match_parent"
-                        android:layout_height="185dp"
-                        android:layout_marginTop="12dp"
-                        android:background="@drawable/perfumes_ui_card"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:padding="12dp">
+                    <RelativeLayout android:id="@+id/candice_card" android:layout_width="match_parent" android:layout_height="278dp" android:layout_marginTop="12dp" android:background="@drawable/p5f_card" android:clickable="true" android:focusable="true" android:padding="10dp" android:foreground="@drawable/p5f_touch_feedback">
 
-                        <ImageView
-                            android:id="@+id/candice_photo"
-                            android:layout_width="145dp"
-                            android:layout_height="match_parent"
-                            android:layout_alignParentStart="true"
-                            android:background="@drawable/perfumes_ui_image"
-                            android:contentDescription="Candice perfume"
-                            android:padding="4dp"
-                            android:scaleType="fitCenter"
-                            android:src="@drawable/product5" />
+                        <ImageView android:id="@+id/candice_photo" android:layout_width="145dp" android:layout_height="146dp" android:layout_alignParentStart="true" android:background="@drawable/p5f_photo_frame" android:contentDescription="Candice perfume" android:padding="6dp" android:scaleType="fitCenter" android:src="@drawable/product5" />
 
-                        <TextView
-                            android:id="@+id/candice_title"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="14dp"
-                            android:layout_marginTop="12dp"
-                            android:layout_toEndOf="@id/candice_photo"
-                            android:text="Candice"
-                            android:textColor="#442939"
-                            android:textSize="17sp"
-                            android:textStyle="bold" />
+                        <TextView android:id="@+id/candice_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="14dp" android:layout_marginTop="12dp" android:layout_toEndOf="@id/candice_photo" android:text="Candice" android:textColor="#472B3D" android:textSize="14sp" android:textStyle="bold" />
 
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_below="@id/candice_title"
-                            android:layout_marginStart="14dp"
-                            android:layout_marginTop="5dp"
-                            android:layout_toEndOf="@id/candice_photo"
-                            android:text="Eau de Parfum · 50ml"
-                            android:textColor="#9B8991"
-                            android:textSize="11sp" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@id/candice_title" android:layout_marginStart="14dp" android:layout_marginTop="5dp" android:layout_toEndOf="@id/candice_photo" android:text="Eau de Parfum · 50ml" android:textColor="#9B8991" android:textSize="11sp" />
 
-                        <TextView
-                            android:id="@+id/candice_price"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_below="@id/candice_title"
-                            android:layout_marginStart="14dp"
-                            android:layout_marginTop="32dp"
-                            android:layout_toEndOf="@id/candice_photo"
-                            android:text="₱499"
-                            android:textColor="#DE4773"
-                            android:textSize="18sp"
-                            android:textStyle="bold" />
+                        <TextView android:id="@+id/candice_price" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_below="@id/candice_title" android:layout_marginStart="14dp" android:layout_marginTop="32dp" android:layout_toEndOf="@id/candice_photo" android:text="Checking…" android:textColor="#A53F61" android:textSize="15sp" android:textStyle="bold" />
 
-                        <TextView
-                            android:id="@+id/candice_offer"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_alignParentEnd="true"
-                            android:layout_alignBottom="@id/candice_price"
-                            android:background="@drawable/perfumes_ui_badge"
-                            android:padding="4dp"
-                            android:text="20% oil"
-                            android:textColor="#C0476B"
-                            android:textSize="10sp" />
+                        <TextView android:id="@+id/candice_offer" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_alignBottom="@id/candice_price" android:background="@drawable/perfumes_ui_badge" android:padding="4dp" android:text="20% oil" android:textColor="#C0476B" android:textSize="10sp" />
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_alignParentBottom="true"
-                            android:layout_marginStart="14dp"
-                            android:layout_toEndOf="@id/candice_photo"
-                            android:text="★ 5.0 · 5.2K sold"
-                            android:textColor="#927E89"
-                            android:textSize="10sp" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentBottom="true" android:layout_marginStart="14dp" android:layout_toEndOf="@id/candice_photo" android:text="★ Checking verified reviews…" android:textColor="#927E89" android:textSize="10sp" />
 
-                    </RelativeLayout>
+                    <TextView xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/atelier_card_serial_candice" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:layout_alignParentTop="true" android:layout_marginTop="16dp" android:layout_marginEnd="16dp" android:background="@drawable/atelier_visible_photo_tag" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="5dp" android:paddingBottom="5dp" android:text="05 / 05" android:textColor="#744156" android:textStyle="bold" android:textSize="9sp" /></RelativeLayout>
 
                 </LinearLayout>
             </RelativeLayout>
         </LinearLayout>
     </ScrollView>
 
-    <RelativeLayout
-        android:id="@+id/perfumes_navigation"
-        android:layout_width="match_parent"
-        android:layout_height="78dp"
-        android:layout_alignParentBottom="true"
-        android:background="@drawable/cart_bottom_bar"
-        android:elevation="10dp">
+    <RelativeLayout android:id="@+id/perfumes_navigation" android:layout_width="match_parent" android:layout_height="78dp" android:layout_alignParentBottom="true" android:background="@drawable/atelier_nav" android:elevation="10dp">
 
-        <View
-            android:id="@+id/perfumes_nav_center"
-            android:layout_width="1dp"
-            android:layout_height="1dp"
-            android:layout_centerInParent="true"
-            android:visibility="gone" />
+        <View android:id="@+id/perfumes_nav_center" android:layout_width="1dp" android:layout_height="1dp" android:layout_centerInParent="true" android:visibility="gone" />
 
-        <View
-            android:id="@+id/perfumes_nav_left_center"
-            android:layout_width="1dp"
-            android:layout_height="1dp"
-            android:layout_centerVertical="true"
-            android:layout_toStartOf="@id/perfumes_nav_center"
-            android:visibility="gone" />
+        <View android:id="@+id/perfumes_nav_left_center" android:layout_width="1dp" android:layout_height="1dp" android:layout_centerVertical="true" android:layout_toStartOf="@id/perfumes_nav_center" android:visibility="gone" />
 
-        <View
-            android:id="@+id/perfumes_nav_right_center"
-            android:layout_width="1dp"
-            android:layout_height="1dp"
-            android:layout_centerVertical="true"
-            android:layout_toEndOf="@id/perfumes_nav_center"
-            android:visibility="gone" />
+        <View android:id="@+id/perfumes_nav_right_center" android:layout_width="1dp" android:layout_height="1dp" android:layout_centerVertical="true" android:layout_toEndOf="@id/perfumes_nav_center" android:visibility="gone" />
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:orientation="horizontal"
-            android:paddingStart="8dp"
-            android:paddingEnd="8dp"
-            android:paddingTop="4dp"
-            android:paddingBottom="4dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="4dp" android:paddingBottom="4dp">
 
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:gravity="center"
-                android:orientation="vertical">
+            <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
 
-                <ImageButton
-                    android:id="@+id/perfumes_nav_home"
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:contentDescription="Home"
-                    android:padding="12dp"
-                    android:src="@drawable/ic_home"
-                    app:tint="#89838C" />
+                <ImageButton android:id="@+id/perfumes_nav_home" android:layout_width="48dp" android:layout_height="48dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Home" android:padding="12dp" android:src="@drawable/ic_home" app:tint="#89838C" android:minHeight="48dp" android:foreground="@drawable/p5f_touch_feedback" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Home"
-                    android:textColor="#89838C"
-                    android:textSize="11sp" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Home" android:textColor="#89838C" android:textSize="11sp" />
             </LinearLayout>
 
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:gravity="center"
-                android:orientation="vertical">
+            <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
 
-                <ImageButton
-                    android:id="@+id/perfumes_nav_catalog"
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
-                    android:background="@drawable/cart_selected_nav"
-                    android:contentDescription="Perfumes, selected"
-                    android:padding="12dp"
-                    android:src="@drawable/ic_gift"
-                    app:tint="#E84E78" />
+                <ImageButton android:id="@+id/perfumes_nav_catalog" android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/cart_selected_nav" android:contentDescription="Perfumes, selected" android:padding="12dp" android:src="@drawable/ic_gift" app:tint="#E84E78" android:minHeight="48dp" android:foreground="@drawable/p5f_touch_feedback" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Perfumes"
-                    android:textColor="#E84E78"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Perfumes" android:textColor="#E84E78" android:textSize="11sp" android:textStyle="bold" />
             </LinearLayout>
 
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:gravity="center"
-                android:orientation="vertical">
+            <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
 
-                <ImageButton
-                    android:id="@+id/perfumes_nav_cart"
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:contentDescription="Cart"
-                    android:padding="12dp"
-                    android:src="@drawable/ic_cart"
-                    app:tint="#89838C" />
+                <ImageButton android:id="@+id/perfumes_nav_cart" android:layout_width="48dp" android:layout_height="48dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Cart" android:padding="12dp" android:src="@drawable/ic_cart" app:tint="#89838C" android:minHeight="48dp" android:foreground="@drawable/p5f_touch_feedback" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Cart"
-                    android:textColor="#89838C"
-                    android:textSize="11sp" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Cart" android:textColor="#89838C" android:textSize="11sp" />
             </LinearLayout>
 
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:gravity="center"
-                android:orientation="vertical">
+            <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
 
-                <ImageButton
-                    android:id="@+id/perfumes_nav_profile"
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:contentDescription="Profile"
-                    android:padding="12dp"
-                    android:src="@drawable/ic_profile"
-                    app:tint="#89838C" />
+                <ImageButton android:id="@+id/perfumes_nav_profile" android:layout_width="48dp" android:layout_height="48dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Profile" android:padding="12dp" android:src="@drawable/ic_profile" app:tint="#89838C" android:minHeight="48dp" android:foreground="@drawable/p5f_touch_feedback" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Profile"
-                    android:textColor="#89838C"
-                    android:textSize="11sp" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Profile" android:textColor="#89838C" android:textSize="11sp" />
             </LinearLayout>
 
         </LinearLayout>

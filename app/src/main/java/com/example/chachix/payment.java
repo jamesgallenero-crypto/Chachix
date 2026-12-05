@@ -212,10 +212,9 @@ public class payment extends AppCompatActivity {
 
         // PHASE2: keep the original buttons visible, but never collect card details.
         View.OnClickListener selectCard = view -> {
-            selectPaymentMethod("Cash on delivery");
-            Toast.makeText(this, "Card payments are not available yet. Choose COD.",
-                    Toast.LENGTH_LONG).show();
+            showCardDetailsDialog();
         };
+
 
         View.OnClickListener selectGcash = view -> {
             selectPaymentMethod("Cash on delivery");
@@ -231,9 +230,9 @@ public class payment extends AppCompatActivity {
 
         gcashButton.setOnClickListener(selectGcash);
         // PHASE1_STABILIZE_RADIOS_DISABLED: prevent card/GCash selection in the UI.
-        cardButton.setEnabled(false);
+        cardButton.setEnabled(true);
         gcashButton.setEnabled(false);
-        cardButton.setAlpha(0.55f);
+        cardButton.setAlpha(1.0f);
         gcashButton.setAlpha(0.55f);
 
         findViewById(R.id.payment_gcash_row).setOnClickListener(selectGcash);
@@ -681,34 +680,39 @@ public class payment extends AppCompatActivity {
 
         // PHASE1_STABILIZE_COD_ONLY: unavailable payment methods cannot be selected.
     private void selectPaymentMethod(String method) {
-        selectedMethod = "Cash on delivery";
-        codButton.setChecked(true);
-        cardButton.setChecked(false);
+        boolean demo = "Demo card".equals(method) && cardDetailsConfirmed;
+        selectedMethod = demo ? "Demo card" : "Cash on delivery";
+        codButton.setChecked(!demo);
+        cardButton.setChecked(demo);
         gcashButton.setChecked(false);
-    }
-
-    private void updateCardLabel() {
-        if (cardButton == null) {
-            return;
+        if (placeOrderButton != null && originalPlaceOrderLabel != null) {
+            placeOrderButton.setText(demo ? "SIMULATE CARD PAYMENT" : originalPlaceOrderLabel);
         }
-
-        if (cardDetailsConfirmed && cardNumber.length() >= 4) {
-            cardButton.setText(
-                    "Card ending in "
-                            + cardNumber.substring(cardNumber.length() - 4)
-            );
-        } else {
-            cardButton.setText("Add credit/debit card");
-        }
+        updateOrderButton();
     }
 
-        // PHASE1_STABILIZE_CARD_DISABLED: this school prototype never collects payment-card details.
-    private void showCardDetailsDialog() {
-        Toast.makeText(this, "Card payments are unavailable. Use Cash on Delivery.",
-                Toast.LENGTH_LONG).show();
+
+        private void updateCardLabel() {
+        if (cardButton == null) return;
+        cardButton.setText(cardDetailsConfirmed
+                ? "DEMO VISA - test card ending 4242"
+                : "Add demo card (school only)");
     }
 
-    private boolean isValidCardExpiry(String expiry) {
+
+        private void showCardDetailsDialog() {
+        ChachixDemoCardPayment.showTestCardDialog(this, () -> {
+            // Only a demo-mode flag is kept in memory. No real card details.
+            cardDetailsConfirmed = true;
+            cardNumber = "";
+            cardExpiry = "";
+            updateCardLabel();
+            selectPaymentMethod("Demo card");
+        });
+    }
+
+
+        private boolean isValidCardExpiry(String expiry) {
         if (!expiry.matches("(0[1-9]|1[0-2])/\\d{2}")) {
             return false;
         }
@@ -738,8 +742,14 @@ public class payment extends AppCompatActivity {
                     Toast.LENGTH_LONG).show();
             return;
         }
+        if ("Demo card".equals(selectedMethod) && cardDetailsConfirmed) {
+            // Simulate approval only. Never call CodOrders.submit() here.
+            ChachixDemoCardPayment.showSimulatedApproval(
+                    this, money(total), () -> selectPaymentMethod("Cash on delivery"));
+            return;
+        }
         if (!"Cash on delivery".equals(selectedMethod)) {
-            Toast.makeText(this, "Only Cash on Delivery is available.",
+            Toast.makeText(this, "Select Cash on Delivery or the demo card.",
                     Toast.LENGTH_LONG).show();
             return;
         }

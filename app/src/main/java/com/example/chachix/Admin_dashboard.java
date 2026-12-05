@@ -185,6 +185,7 @@ public class Admin_dashboard extends AppCompatActivity {
         if (content == null) return;
         content.removeAllViews();
         boolean inventory = "inventory".equals(section);
+        ChachixPhase5EAdminUi.updateOrderSummary(this, orders, inventory);
         String searchText = search.getText().toString().trim().toLowerCase(Locale.ROOT);
         int count = 0;
         if (inventory) {
@@ -235,6 +236,7 @@ public class Admin_dashboard extends AppCompatActivity {
         String name = value(product.getString("name"));
         long cents = number(option.get("priceCents"));
         long stock = number(option.get("stock"));
+        ChachixPhase5EAdminUi.decorateInventory(this, card, product.getId(), stock);
         addText(card, name + " · " + size, 16, INK);
         addText(card, "Price: " + money(cents) + "   |   Available: " + stock, 14,
                 stock <= LOW_STOCK_THRESHOLD ? PINK : MUTED);
@@ -290,6 +292,7 @@ public class Admin_dashboard extends AppCompatActivity {
     private void addOrderCard(DocumentSnapshot order) {
         LinearLayout card = card();
         String state = value(order.getString("status"));
+        ChachixPhase5EAdminUi.decorateOrder(this, card, state);
         String id = order.getId();
         String shortId = id.substring(0, Math.min(10, id.length()));
         addText(card, "Order #" + shortId + " · " + state.toUpperCase(Locale.ROOT), 16, PINK);
@@ -430,6 +433,7 @@ public class Admin_dashboard extends AppCompatActivity {
         Button button = new Button(this);
         button.setText(title);
         button.setAllCaps(false);
+        ChachixPhase5EAdminUi.styleAction(this, button, title);
         parent.addView(button, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         button.setOnClickListener(v -> callback.run());

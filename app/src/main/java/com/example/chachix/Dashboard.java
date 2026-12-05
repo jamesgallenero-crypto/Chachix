@@ -59,6 +59,7 @@ public class Dashboard extends AppCompatActivity {
 
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_dashboard);
+        ChachixPhase5CLiveUi.bindHome(this);
 
         if (getSupportActionBar() != null) {
             getSupportActionBar().hide();
