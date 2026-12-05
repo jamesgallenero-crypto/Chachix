@@ -287,6 +287,7 @@ public class OrderHistoryActivity extends AppCompatActivity {
         tracking.setOnClickListener(view -> startActivity(
                 ChachixOrderTrackingActivity.forOrder(this, id)));
         card.addView(tracking);
+        ChachixOrderReferenceActions.attach(this, card, id);
         card.setOnClickListener(view -> showDetails(order));
         return card;
     }
