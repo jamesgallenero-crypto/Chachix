@@ -60,6 +60,7 @@ public class Admin_dashboard extends AppCompatActivity {
     private TextView title;
     private EditText search;
     private Button action;
+    private ChachixAdminLowStockAlerts lowStockAlerts;
     private String section = "orders";
     private String filter = "all";
 
@@ -85,6 +86,12 @@ public class Admin_dashboard extends AppCompatActivity {
         action = findViewById(R.id.admin_add_product);
         RelativeLayout heading = findViewById(R.id.admin_inventory_heading);
         title = (TextView) heading.getChildAt(0);
+        // PHASE5G_LOW_STOCK_ALERTS: UI only, using the existing real-time products listener.
+        lowStockAlerts = new ChachixAdminLowStockAlerts(
+                this, (android.widget.ScrollView) findViewById(R.id.admin_scroll),
+                (TextView) findViewById(R.id.admin_nav_alerts), LOW_STOCK_THRESHOLD,
+                () -> { showSection("inventory"); setFilter("low"); },
+                () -> { showSection("inventory"); setFilter("out"); });
 
         findViewById(R.id.admin_logout).setOnClickListener(v -> confirmLogout());
         findViewById(R.id.admin_nav_dashboard).setOnClickListener(v -> showSection("orders"));
@@ -125,7 +132,11 @@ public class Admin_dashboard extends AppCompatActivity {
                 exitToLogin();
                 return;
             }
-            if (!isFinishing() && !isDestroyed()) startListeners();
+            if (!isFinishing() && !isDestroyed()) {
+                // PHASE5H_PHONE_NOTIFICATIONS: opt-in Android system permission.
+                ChachixPhase5HLocalNotifications.requestIfNeeded(this);
+                startListeners();
+            }
         });
     }
 
@@ -148,12 +159,17 @@ public class Admin_dashboard extends AppCompatActivity {
                 .addSnapshotListener((snapshot, error) -> {
                     if (error != null) {
                         status.setText("Inventory unavailable. Check Firestore permissions.");
+                        lowStockAlerts.onInventoryError();
                         return;
                     }
                     products.clear();
                     if (snapshot != null) products.addAll(snapshot.getDocuments());
                     products.sort(Comparator.comparing(doc -> value(doc.getString("name"))));
                     updateStockSummary();
+                    lowStockAlerts.onProducts(products);
+                    ChachixPhase5HLocalNotifications.onAdminProducts(
+                            this, products,
+                            snapshot != null && snapshot.getMetadata().isFromCache());
                     render();
                 });
     }
@@ -347,21 +363,7 @@ public class Admin_dashboard extends AppCompatActivity {
     }
 
     private void showStockAlerts() {
-        StringBuilder alerts = new StringBuilder();
-        for (DocumentSnapshot product : products) {
-            for (Map.Entry<String, Object> item : variantsOf(product).entrySet()) {
-                long stock = number(fields(item.getValue()).get("stock"));
-                if (stock <= LOW_STOCK_THRESHOLD) {
-                    alerts.append(value(product.getString("name"))).append(" ")
-                            .append(item.getKey()).append(": ").append(stock).append(" left\n");
-                }
-            }
-        }
-        new AlertDialog.Builder(this)
-                .setTitle("Low-stock alerts")
-                .setMessage(alerts.length() == 0 ? "No low-stock variants in the loaded catalog." : alerts.toString())
-                .setNeutralButton("View inventory", (dialog, which) -> showSection("inventory"))
-                .setPositiveButton("Close", null).show();
+        lowStockAlerts.showAlerts();
     }
 
     private void showStatistics() {

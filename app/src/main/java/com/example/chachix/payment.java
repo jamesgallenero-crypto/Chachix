@@ -81,34 +81,20 @@ public class payment extends AppCompatActivity {
             registerForActivityResult(
                     new ActivityResultContracts.StartActivityForResult(),
                     result -> {
-                        if (result.getResultCode() == RESULT_OK
-                                && result.getData() != null) {
-
-                            Intent data = result.getData();
-
-                            String number = data.getStringExtra(
-                                    CardScannerActivity.EXTRA_CARD_NUMBER
-                            );
-
-                            String expiry = data.getStringExtra(
-                                    CardScannerActivity.EXTRA_EXPIRY_DATE
-                            );
-
-                            cardNumber = number == null ? "" : number;
-                            cardExpiry = expiry == null ? "" : expiry;
-                            cardDetailsConfirmed = false;
-
-                            updateCardLabel();
+                        if (result.getResultCode() != RESULT_OK
+                                || result.getData() == null
+                                || !result.getData().getBooleanExtra(
+                                    ChachixDemoCardScannerActivity.EXTRA_DEMO_SCANNED, false)) {
+                            return;
                         }
-
-                        if (!isFinishing()
-                                && !isDestroyed()
-                                && "Credit/debit card".equals(selectedMethod)) {
-                            showCardDetailsDialog();
-                        }
+                        // Retain only demo-mode state. Never retain card numbers or scans.
+                        cardDetailsConfirmed = true;
+                        cardNumber = "";
+                        cardExpiry = "";
+                        updateCardLabel();
+                        selectPaymentMethod("Demo card");
                     }
             );
-
     private static class CartItem {
 
         final String key;
@@ -212,10 +198,11 @@ public class payment extends AppCompatActivity {
 
         // PHASE2: keep the original buttons visible, but never collect card details.
         View.OnClickListener selectCard = view -> {
-            showCardDetailsDialog();
+            if (!submitting) {
+                cardScannerLauncher.launch(new Intent(this,
+                        ChachixDemoCardScannerActivity.class));
+            }
         };
-
-
         View.OnClickListener selectGcash = view -> {
             selectPaymentMethod("Cash on delivery");
             Toast.makeText(this, "GCash payment is not available yet. Choose COD.",
@@ -690,16 +677,12 @@ public class payment extends AppCompatActivity {
         }
         updateOrderButton();
     }
-
-
-        private void updateCardLabel() {
+    private void updateCardLabel() {
         if (cardButton == null) return;
         cardButton.setText(cardDetailsConfirmed
-                ? "DEMO VISA - test card ending 4242"
-                : "Add demo card (school only)");
+                ? "Demo Visa scanned - **** 4242"
+                : "Scan printed test card (demo)");
     }
-
-
         private void showCardDetailsDialog() {
         ChachixDemoCardPayment.showTestCardDialog(this, () -> {
             // Only a demo-mode flag is kept in memory. No real card details.
