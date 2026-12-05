@@ -1,0 +1,199 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && request.auth.token.get('admin', false) == true;
+    }
+
+    // User profiles: preserve current fields, but don't let users grant
+    // themselves a Firestore "role: admin" field.
+    match /users/{userId} {
+      allow create: if isOwner(userId)
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.termsAccepted == true
+        && request.resource.data.get('role', 'customer') != 'admin'
+        && request.resource.data.keys().hasAll([
+          'fullName', 'email', 'phone',
+          'address', 'termsAccepted', 'createdAt'
+        ]);
+
+      allow get: if isOwner(userId);
+      allow list: if false;
+
+      allow update: if isOwner(userId)
+        && request.resource.data.email == resource.data.email
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.termsAccepted == resource.data.termsAccepted
+        && request.resource.data.get('role', 'customer') ==
+           resource.data.get('role', 'customer');
+
+      allow delete: if false;
+    }
+
+    // Five perfume records: admin-only catalog changes, fixed prices.
+    // This matches the schema created by the Phase 2 catalog initializer.
+    function validVariant(option, cents) {
+      return option is map
+        && option.keys().hasOnly(['priceCents', 'stock'])
+        && option.keys().hasAll(['priceCents', 'stock'])
+        && option.priceCents is int
+        && option.priceCents == cents
+        && option.stock is int
+        && option.stock >= 0
+        && option.stock <= 100000;
+    }
+
+    function validVariants(variants, productId) {
+      let secondSize = productId == 'scentricity' ? '15ML' : '50ML';
+      let lastSize = productId == 'richy' || productId == 'scentricity'
+        ? '10ML' : '15ML';
+      return variants is map
+        && variants.keys().hasOnly(['100ML', secondSize, '30ML', lastSize])
+        && variants.keys().hasAll(['100ML', secondSize, '30ML', lastSize])
+        && validVariant(variants['100ML'], 39900)
+        && validVariant(variants[secondSize], 25200)
+        && validVariant(variants['30ML'], 20000)
+        && validVariant(variants[lastSize], 13600);
+    }
+
+    function validProduct(productId) {
+      let data = request.resource.data;
+      let name = productId == 'richy' ? 'Richy Scent' :
+        productId == 'scentricity' ? 'Scentricity' :
+        productId == 'luminous' ? 'Luminous' :
+        productId == 'kelsey' ? 'Kelsey' : 'Candice';
+      return productId in ['richy', 'scentricity', 'luminous', 'kelsey', 'candice']
+        && data.keys().hasOnly([
+          'name', 'active', 'variants', 'createdAt', 'updatedAt', 'lastUpdatedBy'
+        ])
+        && data.keys().hasAll([
+          'name', 'active', 'variants', 'createdAt', 'updatedAt'
+        ])
+        && data.name == name
+        && data.active == true
+        && validVariants(data.variants, productId);
+    }
+
+    match /products/{productId} {
+      allow get, list: if signedIn();
+
+      allow create: if isAdmin()
+        && validProduct(productId)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+
+      allow update: if isAdmin()
+        && validProduct(productId)
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.get('lastUpdatedBy', '') == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'variants', 'updatedAt', 'lastUpdatedBy'
+        ]);
+
+      allow delete: if false;
+    }
+
+    function allowedAdminOrderTransition() {
+      return (resource.data.status == 'pending'
+                && request.resource.data.status in ['confirmed', 'cancelled'])
+          || (resource.data.status == 'confirmed'
+                && request.resource.data.status in ['shipped', 'cancelled'])
+          || (resource.data.status == 'shipped'
+                && request.resource.data.status == 'delivered');
+    }
+
+    // Customer COD orders: preserve original direct-Firestore checkout.
+    match /orders/{orderId} {
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly([
+          'orderId', 'userId', 'email',
+          'recipient', 'address', 'items',
+          'subtotalCents', 'discountCents',
+          'shippingCents', 'totalCents',
+          'currency', 'paymentMethod',
+          'paymentStatus', 'status',
+          'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'orderId', 'userId', 'email',
+          'recipient', 'address', 'items',
+          'subtotalCents', 'discountCents',
+          'shippingCents', 'totalCents',
+          'currency', 'paymentMethod',
+          'paymentStatus', 'status',
+          'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.orderId == orderId
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.currency == 'PHP'
+        && request.resource.data.paymentMethod == 'COD'
+        && request.resource.data.paymentStatus == 'unpaid'
+        && request.resource.data.status == 'pending'
+        && request.resource.data.recipient is string
+        && request.resource.data.recipient.size() > 0
+        && request.resource.data.recipient.size() <= 250
+        && request.resource.data.address is string
+        && request.resource.data.address.size() > 0
+        && request.resource.data.address.size() <= 750
+        && request.resource.data.items is list
+        && request.resource.data.items.size() > 0
+        && request.resource.data.items.size() <= 30
+        && request.resource.data.subtotalCents is int
+        && request.resource.data.discountCents is int
+        && request.resource.data.shippingCents is int
+        && request.resource.data.totalCents is int
+        && request.resource.data.subtotalCents > 0
+        && request.resource.data.subtotalCents <= 300000000
+        && request.resource.data.discountCents >= 0
+        && request.resource.data.discountCents
+            <= request.resource.data.subtotalCents
+        && request.resource.data.shippingCents >= 0
+        && request.resource.data.shippingCents <= 10000000
+        && request.resource.data.totalCents == (
+          request.resource.data.subtotalCents
+          - request.resource.data.discountCents
+          + request.resource.data.shippingCents
+        )
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+
+      allow get, list: if isAdmin()
+        || (signedIn() && resource.data.userId == request.auth.uid);
+
+      // Admin: status-only updates with allowed transitions.
+      // Customer: can cancel only their own pending order.
+      allow update: if (
+          isAdmin()
+          && allowedAdminOrderTransition()
+          && request.resource.data.updatedAt == request.time
+          && request.resource.data.get('lastUpdatedBy', '') == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'status', 'updatedAt', 'lastUpdatedBy'
+          ])
+        ) || (
+          signedIn()
+          && resource.data.userId == request.auth.uid
+          && resource.data.status == 'pending'
+          && request.resource.data.status == 'cancelled'
+          && request.resource.data.updatedAt == request.time
+          && request.resource.data.diff(resource.data)
+             .affectedKeys().hasOnly(['status', 'updatedAt'])
+        );
+
+      allow delete: if false;
+    }
+  }
+}
