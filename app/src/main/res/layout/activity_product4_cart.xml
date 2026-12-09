@@ -35,7 +35,7 @@
 
                 <TextView android:id="@+id/cart_sizes_heading" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_below="@id/cart_size_header" android:layout_marginTop="18dp" android:text="Choose your size" android:textColor="#472C3B" android:textSize="17sp" android:textStyle="bold" />
 
-                <HorizontalScrollView android:layout_width="match_parent" android:layout_height="48dp" android:layout_below="@id/cart_sizes_heading" android:layout_marginTop="8dp" android:scrollbars="none">
+                <HorizontalScrollView android:id="@+id/cart_size_options_scroll" android:layout_width="match_parent" android:layout_height="48dp" android:layout_below="@id/cart_sizes_heading" android:layout_marginTop="8dp" android:scrollbars="none">
 
                     <RelativeLayout android:layout_width="wrap_content" android:layout_height="match_parent">
 
@@ -50,6 +50,8 @@
                     </RelativeLayout>
 
                 </HorizontalScrollView>
+
+                <include android:id="@+id/popup_quantity_row" layout="@layout/chachix_quantity_row" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@id/cart_size_options_scroll" android:layout_marginTop="18dp" />
 
             </RelativeLayout>
 

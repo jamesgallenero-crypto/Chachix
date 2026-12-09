@@ -35,7 +35,9 @@
 
     </HorizontalScrollView>
 
+    <include android:id="@+id/popup_quantity_row" layout="@layout/chachix_quantity_row" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@id/size_options_scroll" android:layout_marginTop="18dp" />
+
     <!-- Keep this ID to match the popup Java code -->
-    <TextView android:id="@+id/size_buy_now" android:layout_width="match_parent" android:layout_height="56dp" android:layout_below="@id/size_options_scroll" android:layout_marginTop="100dp" android:background="@drawable/bg_size_buy_button" android:clickable="true" android:focusable="true" android:gravity="center" android:text="Add to cart" android:textColor="#FFFFFF" android:textSize="13sp" android:textStyle="bold" android:minHeight="54dp" android:foreground="@drawable/p5f_touch_feedback" />
+    <TextView android:id="@+id/size_buy_now" android:layout_width="match_parent" android:layout_height="56dp" android:layout_below="@id/popup_quantity_row" android:layout_marginTop="24dp" android:background="@drawable/bg_size_buy_button" android:clickable="true" android:focusable="true" android:gravity="center" android:text="Add to cart" android:textColor="#FFFFFF" android:textSize="13sp" android:textStyle="bold" android:minHeight="54dp" android:foreground="@drawable/p5f_touch_feedback" />
 
 </RelativeLayout>

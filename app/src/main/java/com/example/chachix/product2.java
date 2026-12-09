@@ -25,6 +25,7 @@ public class product2 extends AppCompatActivity {
 
     private int selectedSizeIndex = 0;
     private int selectedCartSizeIndex = 0;
+    private int selectedQuantity = ChachixProductQuantity.MIN_QUANTITY;
 
     private final String[] sizes = {"100ML", "15ML", "30ML", "10ML"};
     private final int[] prices = {399, 252, 200, 136};
@@ -139,6 +140,21 @@ public class product2 extends AppCompatActivity {
             });
         }
 
+        selectedQuantity = ChachixProductQuantity.MIN_QUANTITY;
+        ChachixProductQuantity.bind(
+                dialog.findViewById(R.id.popup_quantity_row),
+                selectedQuantity,
+                quantity -> {
+                    selectedQuantity = quantity;
+                    updateSizeSelection(
+                            sizeButtons,
+                            price,
+                            selectedLabel,
+                            buyButton
+                    );
+                }
+        );
+
         updateSizeSelection(
                 sizeButtons,
                 price,
@@ -166,7 +182,7 @@ public class product2 extends AppCompatActivity {
         intent.putExtra("buy_name", "Scentricity");
         intent.putExtra("buy_size", sizes[selectedSizeIndex]);
         intent.putExtra("buy_price", prices[selectedSizeIndex]);
-        intent.putExtra("buy_quantity", 1);
+        intent.putExtra("buy_quantity", selectedQuantity);
 
         startActivity(intent);
     }
@@ -202,18 +218,33 @@ public class product2 extends AppCompatActivity {
                 updateCartSelection(
                         sizeButtons,
                         price,
-                        selectedLabel
+                        selectedLabel,
+                        addButton
                 );
             });
         }
 
+        selectedQuantity = ChachixProductQuantity.MIN_QUANTITY;
+        ChachixProductQuantity.bind(
+                dialog.findViewById(R.id.popup_quantity_row),
+                selectedQuantity,
+                quantity -> {
+                    selectedQuantity = quantity;
+                    updateCartSelection(
+                            sizeButtons,
+                            price,
+                            selectedLabel,
+                            addButton
+                    );
+                }
+        );
+
         updateCartSelection(
                 sizeButtons,
                 price,
-                selectedLabel
+                selectedLabel,
+                addButton
         );
-
-        addButton.setText("Add to cart");
 
         addButton.setOnClickListener(view -> {
             addButton.setEnabled(false);
@@ -240,60 +271,68 @@ public class product2 extends AppCompatActivity {
                 String.format(Locale.US, "₱%d.00", selectedPrice)
         );
 
-        selectedLabel.setText(sizes[selectedSizeIndex]);
+        selectedLabel.setText(
+                ChachixProductQuantity.formatSelectedSummary(
+                        sizes[selectedSizeIndex],
+                        selectedQuantity
+                )
+        );
 
         buyButton.setText(
-                "BUY NOW\nFlash sale ₱" + selectedPrice
+                ChachixProductQuantity.formatBuyNowLabel(
+                        selectedPrice,
+                        selectedQuantity
+                )
         );
     }
 
     private void updateCartSelection(
             TextView[] sizeButtons,
             TextView price,
-            TextView selectedLabel
+            TextView selectedLabel,
+            TextView addButton
     ) {
         for (int i = 0; i < sizeButtons.length; i++) {
             sizeButtons[i].setSelected(i == selectedCartSizeIndex);
         }
 
+        int selectedPrice = cartPrices[selectedCartSizeIndex];
+
         price.setText(
                 String.format(
                         Locale.US,
                         "₱%d.00",
-                        cartPrices[selectedCartSizeIndex]
+                        selectedPrice
                 )
         );
 
-        selectedLabel.setText(cartSizes[selectedCartSizeIndex]);
+        selectedLabel.setText(
+                ChachixProductQuantity.formatSelectedSummary(
+                        cartSizes[selectedCartSizeIndex],
+                        selectedQuantity
+                )
+        );
+
+        addButton.setText(
+                ChachixProductQuantity.formatAddToCartLabel(
+                        selectedPrice,
+                        selectedQuantity
+                )
+        );
     }
 
     private void addToCart() {
-        SharedPreferences preferences =
-                getSharedPreferences("chachix_cart", MODE_PRIVATE);
-
         String size = cartSizes[selectedCartSizeIndex];
         int price = cartPrices[selectedCartSizeIndex];
-        String itemKey = "scentricity_" + size;
-
-        int quantity =
-                preferences.getInt(itemKey + "_quantity", 0);
-
-        int newQuantity = quantity == Integer.MAX_VALUE
-                ? quantity
-                : quantity + 1;
-
-        preferences.edit()
-                .putString(itemKey + "_name", "Scentricity")
-                .putString(itemKey + "_size", size)
-                .putInt(itemKey + "_price", price)
-                .putInt(itemKey + "_quantity", newQuantity)
-                .apply();
-
-        Toast.makeText(
+        ChachixProductQuantity.addToCart(
                 this,
-                "Scentricity " + size + " added to cart",
-                Toast.LENGTH_SHORT
-        ).show();
+                "scentricity_" + size,
+                "Scentricity",
+                "Scentricity",
+                size,
+                price,
+                selectedQuantity
+        );
     }
 
     private void showBottomDialog(Dialog dialog) {
