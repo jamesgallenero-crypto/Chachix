@@ -179,16 +179,20 @@ public class Admin_dashboard extends AppCompatActivity {
         filter = "all";
         search.setText("");
         boolean inventory = "inventory".equals(section);
-        title.setText(inventory ? "Perfume inventory" : "Customer COD orders");
-        search.setHint(inventory ? "Search perfumes or sizes" : "Search orders, customer or status");
+        title.setText(inventory ? "Perfume Inventory" : "Customer COD Orders");
+        search.setHint(inventory ? "Search perfumes or sizes" : "Search orders, customer, or status");
         findViewById(R.id.admin_overview_card).setVisibility(inventory ? View.VISIBLE : View.GONE);
+        View healthHeader = findViewById(R.id.atelier_admin_health_header);
+        if (healthHeader != null) healthHeader.setVisibility(inventory ? View.VISIBLE : View.GONE);
         findViewById(R.id.admin_stock_summary).setVisibility(inventory ? View.VISIBLE : View.GONE);
         action.setVisibility(inventory ? View.VISIBLE : View.GONE);
-        action.setText("Initialize missing perfumes");
+        action.setText("+ Initialize Catalog");
         action.setOnClickListener(v -> confirmInitializeCatalog());
-        ((TextView) findViewById(R.id.admin_filter_all)).setText(inventory ? "All" : "All orders");
-        ((TextView) findViewById(R.id.admin_filter_low)).setText(inventory ? "Low stock" : "Pending");
-        ((TextView) findViewById(R.id.admin_filter_out)).setText(inventory ? "Out of stock" : "Shipped");
+        if (lowStockAlerts != null) lowStockAlerts.setVisible(!inventory);
+        ((TextView) findViewById(R.id.admin_filter_all)).setText(inventory ? "All" : "All Orders");
+        ((TextView) findViewById(R.id.admin_filter_low)).setText(inventory ? "Low Stock" : "Pending");
+        ((TextView) findViewById(R.id.admin_filter_out)).setText(inventory ? "Out of Stock" : "Shipped");
+        ChachixPhase5EAdminUi.highlightNavigation(this, inventory);
         render();
     }
 
@@ -220,10 +224,10 @@ public class Admin_dashboard extends AppCompatActivity {
                     count++;
                 }
             }
-            status.setText(count + " variants displayed");
+            status.setText(count + (count == 1 ? " size" : " sizes"));
             if (count == 0) addInfo(products.isEmpty() ?
-                    "No products yet. Initialize the catalog, then set stock for each size." :
-                    "No matching perfume variants.");
+                    "No products yet. Tap + Initialize Catalog above, then set stock for each size." :
+                    "No matching perfume sizes.");
         } else {
             for (DocumentSnapshot order : orders) {
                 String state = value(order.getString("status"));
@@ -234,7 +238,9 @@ public class Admin_dashboard extends AppCompatActivity {
                 addOrderCard(order);
                 count++;
             }
-            status.setText(count + " shown / " + orders.size() + " recent orders");
+            status.setText(count == orders.size()
+                    ? orders.size() + " recent"
+                    : count + " of " + orders.size());
             if (count == 0) addInfo("No matching COD orders.");
         }
         View[] filters = {findViewById(R.id.admin_filter_all),
@@ -242,24 +248,22 @@ public class Admin_dashboard extends AppCompatActivity {
         String secondary = inventory ? "low" : "pending";
         String tertiary = inventory ? "out" : "shipped";
         boolean[] active = {"all".equals(filter), secondary.equals(filter), tertiary.equals(filter)};
-        for (int i = 0; i < filters.length; i++) {
-            filters[i].setBackgroundResource(active[i] ? R.drawable.cart_selected_nav : R.drawable.bg_white_card);
-        }
+        ChachixPhase5EAdminUi.styleFilterChips(filters, active);
     }
 
     private void addInventoryCard(DocumentSnapshot product, String size, Map<String, Object> option) {
-        LinearLayout card = card();
         String name = value(product.getString("name"));
         long cents = number(option.get("priceCents"));
         long stock = number(option.get("stock"));
-        ChachixPhase5EAdminUi.decorateInventory(this, card, product.getId(), stock);
-        addText(card, name + " · " + size, 16, INK);
-        addText(card, "Price: " + money(cents) + "   |   Available: " + stock, 14,
-                stock <= LOW_STOCK_THRESHOLD ? PINK : MUTED);
-        addText(card, stock == 0 ? "OUT OF STOCK" :
-                stock <= LOW_STOCK_THRESHOLD ? "LOW STOCK" : "IN STOCK", 12,
-                stock <= LOW_STOCK_THRESHOLD ? PINK : MUTED);
-        addAction(card, "Set stock quantity", () -> editStock(product.getId(), size, stock));
+        LinearLayout card = ChachixPhase5EAdminUi.buildInventoryCard(
+                this,
+                product.getId(),
+                name,
+                size,
+                money(cents),
+                stock,
+                () -> editStock(product.getId(), size, stock)
+        );
         content.addView(card);
     }
 
@@ -306,29 +310,46 @@ public class Admin_dashboard extends AppCompatActivity {
     }
 
     private void addOrderCard(DocumentSnapshot order) {
-        LinearLayout card = card();
         String state = value(order.getString("status"));
-        ChachixPhase5EAdminUi.decorateOrder(this, card, state);
         String id = order.getId();
         String shortId = id.substring(0, Math.min(10, id.length()));
-        addText(card, "Order #" + shortId + " · " + state.toUpperCase(Locale.ROOT), 16, PINK);
-        addText(card, "Customer: " + value(order.getString("recipient")), 14, INK);
-        addText(card, "Address: " + value(order.getString("address")), 12, MUTED);
-        addText(card, "COD total: " + money(number(order.get("totalCents"))), 15, INK);
+        String primaryLabel = null;
+        Runnable primaryAction = null;
+        String secondaryLabel = null;
+        Runnable secondaryAction = null;
+
         if ("pending".equals(state)) {
-            addOrderAction(card, "Confirm and deduct stock", id, "confirmed");
-            addOrderAction(card, "Reject order", id, "cancelled");
+            primaryLabel = "Confirm & Deduct";
+            primaryAction = () -> confirmOrderTransition(id, "confirmed");
+            secondaryLabel = "Reject";
+            secondaryAction = () -> confirmOrderTransition(id, "cancelled");
         } else if ("confirmed".equals(state)) {
-            addOrderAction(card, "Mark as shipped", id, "shipped");
-            addOrderAction(card, "Cancel and restore stock", id, "cancelled");
+            primaryLabel = "Mark as Shipped";
+            primaryAction = () -> confirmOrderTransition(id, "shipped");
+            secondaryLabel = "Cancel";
+            secondaryAction = () -> confirmOrderTransition(id, "cancelled");
         } else if ("shipped".equals(state)) {
-            addOrderAction(card, "Mark as delivered", id, "delivered");
+            primaryLabel = "Mark as Delivered";
+            primaryAction = () -> confirmOrderTransition(id, "delivered");
         }
+
+        LinearLayout card = ChachixPhase5EAdminUi.buildOrderCard(
+                this,
+                shortId,
+                state,
+                value(order.getString("recipient")),
+                value(order.getString("address")),
+                money(number(order.get("totalCents"))),
+                primaryLabel,
+                primaryAction,
+                secondaryLabel,
+                secondaryAction
+        );
         content.addView(card);
     }
 
-    private void addOrderAction(LinearLayout parent, String label, String orderId, String newStatus) {
-        addAction(parent, label, () -> new AlertDialog.Builder(this)
+    private void confirmOrderTransition(String orderId, String newStatus) {
+        new AlertDialog.Builder(this)
                 .setTitle("Update order status?")
                 .setMessage("Change order to " + newStatus + "? Inventory updates, if needed, happen automatically.")
                 .setNegativeButton("Keep current status", null)
@@ -337,7 +358,7 @@ public class Admin_dashboard extends AppCompatActivity {
                     request.put("orderId", orderId);
                     request.put("status", newStatus);
                     call("updateCodOrderStatus", request, "Order marked " + newStatus + ".");
-                }).show());
+                }).show();
     }
 
     private void call(String functionName, Map<String, Object> payload, String successMessage) {
@@ -360,6 +381,8 @@ public class Admin_dashboard extends AppCompatActivity {
         ((TextView) findViewById(R.id.admin_in_stock)).setText(String.valueOf(inStock));
         ((TextView) findViewById(R.id.admin_low_stock)).setText(String.valueOf(lowStock));
         ((TextView) findViewById(R.id.admin_out_stock)).setText(String.valueOf(outOfStock));
+        ChachixPhase5EAdminUi.updateCatalogSubtitle(
+                this, products.size(), (int) (inStock + lowStock + outOfStock));
     }
 
     private void showStockAlerts() {
@@ -417,6 +440,7 @@ public class Admin_dashboard extends AppCompatActivity {
     }
     @Override protected void onStop() {
         super.onStop();
+        ChachixLowStockRing.stop();
         stopListeners();
     }
 

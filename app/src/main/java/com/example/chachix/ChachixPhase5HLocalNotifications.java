@@ -11,6 +11,8 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
+import android.media.AudioAttributes;
+import android.net.Uri;
 import android.os.Build;
 
 import com.google.firebase.Timestamp;
@@ -33,7 +35,7 @@ import java.util.Set;
  */
 final class ChachixPhase5HLocalNotifications {
     private static final String PREF_NAME = "chachix_phase5h_local_notifications";
-    private static final String STOCK_CHANNEL = "chachix_admin_stock_5h";
+    private static final String STOCK_CHANNEL = "chachix_admin_stock_ring_v2";
     private static final String ORDER_CHANNEL = "chachix_customer_orders_5h";
     private static final int PERMISSION_REQUEST_CODE = 5108;
     private static final int STOCK_NOTIFICATION_ID = 51081;
@@ -59,7 +61,7 @@ final class ChachixPhase5HLocalNotifications {
     /** Use the already loaded live products snapshot. Cached data never triggers phone alerts. */
     static void onAdminProducts(Activity activity, List<DocumentSnapshot> products,
                                 boolean fromCache) {
-        if (fromCache || products == null || !canPost(activity)) return;
+        if (fromCache || products == null) return;
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
         if (user == null) return;
         String prefKey = "stock_active_" + user.getUid();
@@ -67,6 +69,7 @@ final class ChachixPhase5HLocalNotifications {
         Set<String> previous = new HashSet<>(prefs.getStringSet(prefKey,
                 Collections.<String>emptySet()));
         Set<String> current = new HashSet<>();
+        List<String> triggeredItems = new ArrayList<>();
         int newLow = 0;
         int newOut = 0;
         String firstItem = null;
@@ -88,6 +91,7 @@ final class ChachixPhase5HLocalNotifications {
                 current.add(fingerprint);
                 if (previous.contains(fingerprint)) continue;
                 if (level == 2) newOut++; else newLow++;
+                triggeredItems.add(ChachixLowStockRing.formatAlertItem(productName, size, stock));
                 if (firstItem == null) firstItem = productName + " / " + size;
             }
         }
@@ -99,12 +103,15 @@ final class ChachixPhase5HLocalNotifications {
         String title = newOut > 0 ? "Chachix: out-of-stock alert" : "Chachix: low-stock alert";
         String body = newOut + " out of stock, " + newLow + " low stock. "
                 + (firstItem == null ? "Open inventory to review." : "Check " + firstItem + ".");
-        Intent destination = new Intent(activity, Admin_dashboard.class);
-        destination.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-        if (post(activity, STOCK_CHANNEL, "phase5h_stock_" + user.getUid(),
-                STOCK_NOTIFICATION_ID, title, body, destination)) {
-            prefs.edit().putStringSet(prefKey, current).apply();
+        String ringMessage = ChachixLowStockRing.buildAlertMessage(triggeredItems, newOut, newLow);
+        ChachixLowStockRing.trigger(activity, title, ringMessage);
+        if (canPost(activity)) {
+            Intent destination = new Intent(activity, Admin_dashboard.class);
+            destination.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            post(activity, STOCK_CHANNEL, "phase5h_stock_" + user.getUid(),
+                    STOCK_NOTIFICATION_ID, title, body, destination);
         }
+        prefs.edit().putStringSet(prefKey, current).apply();
     }
 
     /** Uses Phase 3E's authenticated, verified Phase 3C order history feed. */
@@ -169,9 +176,17 @@ final class ChachixPhase5HLocalNotifications {
                 context.getSystemService(Context.NOTIFICATION_SERVICE);
         if (manager == null) return;
         NotificationChannel stock = new NotificationChannel(STOCK_CHANNEL,
-                "Admin inventory alerts", NotificationManager.IMPORTANCE_DEFAULT);
-        stock.setDescription("Low and out-of-stock Chachix perfume sizes");
+                "Admin inventory ring alerts", NotificationManager.IMPORTANCE_HIGH);
+        stock.setDescription("Rings when a Chachix perfume size reaches 5 or fewer units");
         stock.setLockscreenVisibility(Notification.VISIBILITY_PRIVATE);
+        stock.enableVibration(true);
+        Uri ringtoneUri = ChachixLowStockRing.resolveRingtoneUri();
+        if (ringtoneUri != null) {
+            stock.setSound(ringtoneUri, new AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_NOTIFICATION_RINGTONE)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                    .build());
+        }
         manager.createNotificationChannel(stock);
         NotificationChannel orders = new NotificationChannel(ORDER_CHANNEL,
                 "Customer order updates", NotificationManager.IMPORTANCE_DEFAULT);

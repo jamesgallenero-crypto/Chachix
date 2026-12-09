@@ -44,6 +44,7 @@ public class product5 extends AppCompatActivity {
         // PHASE3D: read-only live review badge in the existing photo card.
         ChachixPhase3DRatings.bindProduct(this, "candice");
         ChachixWishlist.bindFavorite(this, "candice");
+        ChachixProductGallery.bind(this, "candice");
 
         if (getSupportActionBar() != null) {
             getSupportActionBar().hide();
@@ -149,6 +150,8 @@ public class product5 extends AppCompatActivity {
             };
         }
 
+        final ChachixSizeStock.Binding[] stockHolder = new ChachixSizeStock.Binding[1];
+
         for (int i = 0; i < sizeButtons.length; i++) {
             final int index = i;
 
@@ -162,11 +165,14 @@ public class product5 extends AppCompatActivity {
                         actionButton,
                         addToCartMode
                 );
+                if (stockHolder[0] != null) {
+                    stockHolder[0].refresh();
+                }
             });
         }
 
         selectedQuantity = ChachixProductQuantity.MIN_QUANTITY;
-        ChachixProductQuantity.bind(
+        ChachixProductQuantity.Controller quantityController = ChachixProductQuantity.bind(
                 dialog.findViewById(R.id.popup_quantity_row),
                 selectedQuantity,
                 quantity -> {
@@ -178,6 +184,9 @@ public class product5 extends AppCompatActivity {
                             actionButton,
                             addToCartMode
                     );
+                    if (stockHolder[0] != null) {
+                        stockHolder[0].refresh();
+                    }
                 }
         );
 
@@ -189,7 +198,27 @@ public class product5 extends AppCompatActivity {
                 addToCartMode
         );
 
+        stockHolder[0] = ChachixSizeStock.attach(
+                dialog,
+                "candice",
+                sizes,
+                sizeButtons,
+                selectedSizeView,
+                actionButton,
+                quantityController,
+                addToCartMode,
+                new ChachixSizeStock.SelectionState() {
+                    @Override public int sizeIndex() { return selectedSizeIndex; }
+                    @Override public int unitPrice() { return prices[selectedSizeIndex]; }
+                    @Override public int quantity() { return selectedQuantity; }
+                    @Override public void onQuantityClamped(int quantity) { selectedQuantity = quantity; }
+                }
+        );
+
         actionButton.setOnClickListener(view -> {
+            if (stockHolder[0] != null && stockHolder[0].isSelectedSoldOut()) {
+                return;
+            }
             actionButton.setEnabled(false);
 
             if (addToCartMode) {

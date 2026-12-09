@@ -42,6 +42,7 @@ public class product2 extends AppCompatActivity {
         // PHASE3D: read-only live review badge in the existing photo card.
         ChachixPhase3DRatings.bindProduct(this, "scentricity");
         ChachixWishlist.bindFavorite(this, "scentricity");
+        ChachixProductGallery.bind(this, "scentricity");
 
         if (getSupportActionBar() != null) {
             getSupportActionBar().hide();
@@ -125,6 +126,8 @@ public class product2 extends AppCompatActivity {
                 dialog.findViewById(R.id.size_10ml)
         };
 
+        final ChachixSizeStock.Binding[] stockHolder = new ChachixSizeStock.Binding[1];
+
         for (int i = 0; i < sizeButtons.length; i++) {
             final int index = i;
 
@@ -137,11 +140,14 @@ public class product2 extends AppCompatActivity {
                         selectedLabel,
                         buyButton
                 );
+                if (stockHolder[0] != null) {
+                    stockHolder[0].refresh();
+                }
             });
         }
 
         selectedQuantity = ChachixProductQuantity.MIN_QUANTITY;
-        ChachixProductQuantity.bind(
+        ChachixProductQuantity.Controller quantityController = ChachixProductQuantity.bind(
                 dialog.findViewById(R.id.popup_quantity_row),
                 selectedQuantity,
                 quantity -> {
@@ -152,6 +158,9 @@ public class product2 extends AppCompatActivity {
                             selectedLabel,
                             buyButton
                     );
+                    if (stockHolder[0] != null) {
+                        stockHolder[0].refresh();
+                    }
                 }
         );
 
@@ -162,7 +171,27 @@ public class product2 extends AppCompatActivity {
                 buyButton
         );
 
+        stockHolder[0] = ChachixSizeStock.attach(
+                dialog,
+                "scentricity",
+                sizes,
+                sizeButtons,
+                selectedLabel,
+                buyButton,
+                quantityController,
+                false,
+                new ChachixSizeStock.SelectionState() {
+                    @Override public int sizeIndex() { return selectedSizeIndex; }
+                    @Override public int unitPrice() { return prices[selectedSizeIndex]; }
+                    @Override public int quantity() { return selectedQuantity; }
+                    @Override public void onQuantityClamped(int quantity) { selectedQuantity = quantity; }
+                }
+        );
+
         buyButton.setOnClickListener(view -> {
+            if (stockHolder[0] != null && stockHolder[0].isSelectedSoldOut()) {
+                return;
+            }
             buyButton.setEnabled(false);
             dialog.dismiss();
             openPayment();
@@ -209,6 +238,8 @@ public class product2 extends AppCompatActivity {
                 dialog.findViewById(R.id.cart_size_10ml)
         };
 
+        final ChachixSizeStock.Binding[] stockHolder = new ChachixSizeStock.Binding[1];
+
         for (int i = 0; i < sizeButtons.length; i++) {
             final int index = i;
 
@@ -221,11 +252,14 @@ public class product2 extends AppCompatActivity {
                         selectedLabel,
                         addButton
                 );
+                if (stockHolder[0] != null) {
+                    stockHolder[0].refresh();
+                }
             });
         }
 
         selectedQuantity = ChachixProductQuantity.MIN_QUANTITY;
-        ChachixProductQuantity.bind(
+        ChachixProductQuantity.Controller quantityController = ChachixProductQuantity.bind(
                 dialog.findViewById(R.id.popup_quantity_row),
                 selectedQuantity,
                 quantity -> {
@@ -236,6 +270,9 @@ public class product2 extends AppCompatActivity {
                             selectedLabel,
                             addButton
                     );
+                    if (stockHolder[0] != null) {
+                        stockHolder[0].refresh();
+                    }
                 }
         );
 
@@ -246,7 +283,27 @@ public class product2 extends AppCompatActivity {
                 addButton
         );
 
+        stockHolder[0] = ChachixSizeStock.attach(
+                dialog,
+                "scentricity",
+                cartSizes,
+                sizeButtons,
+                selectedLabel,
+                addButton,
+                quantityController,
+                true,
+                new ChachixSizeStock.SelectionState() {
+                    @Override public int sizeIndex() { return selectedCartSizeIndex; }
+                    @Override public int unitPrice() { return cartPrices[selectedCartSizeIndex]; }
+                    @Override public int quantity() { return selectedQuantity; }
+                    @Override public void onQuantityClamped(int quantity) { selectedQuantity = quantity; }
+                }
+        );
+
         addButton.setOnClickListener(view -> {
+            if (stockHolder[0] != null && stockHolder[0].isSelectedSoldOut()) {
+                return;
+            }
             addButton.setEnabled(false);
             addToCart();
             dialog.dismiss();

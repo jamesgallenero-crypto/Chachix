@@ -29,7 +29,7 @@
 </LinearLayout><RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/phase5c_home_hero" android:layout_width="match_parent" android:layout_height="246dp" android:layout_marginTop="12dp" android:layout_marginBottom="14dp" android:background="@drawable/phase5c_home_hero_bg" android:clipChildren="false" android:paddingStart="16dp" android:paddingTop="16dp" android:paddingEnd="16dp" android:paddingBottom="16dp">
 
     <!-- Product image is framed independently to prevent overlapping copy. -->
-    <ImageView android:id="@+id/phase5c_home_hero_image" android:layout_width="112dp" android:layout_height="162dp" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:background="@drawable/phase5c_photo_bg" android:contentDescription="Richy Scent perfume from Chachix" android:padding="5dp" android:scaleType="fitCenter" android:src="@drawable/product2" />
+    <ImageView android:id="@+id/phase5c_home_hero_image" android:layout_width="124dp" android:layout_height="174dp" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:contentDescription="Richy Scent perfume from Chachix" android:padding="2dp" android:scaleType="fitCenter" android:src="@drawable/home_hero_richy" />
 
     <!-- All text and the CTA share their own column. No absolute overlap. -->
     <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:layout_toStartOf="@id/phase5c_home_hero_image" android:layout_marginEnd="12dp" android:gravity="center_vertical" android:orientation="vertical">

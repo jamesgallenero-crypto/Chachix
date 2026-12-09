@@ -1,139 +1,649 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:id="@+id/main" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#FFFAF7" tools:context=".Admin_dashboard">
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFAF7"
+    tools:context=".Admin_dashboard">
 
-    <RelativeLayout android:id="@+id/admin_header" android:layout_width="match_parent" android:layout_height="76dp" android:background="#FFFFFF" android:elevation="2dp" android:paddingStart="18dp" android:paddingEnd="14dp">
+    <!-- Top Header -->
+    <RelativeLayout
+        android:id="@+id/admin_header"
+        android:layout_width="match_parent"
+        android:layout_height="72dp"
+        android:background="#FFFFFF"
+        android:elevation="2dp"
+        android:paddingStart="18dp"
+        android:paddingEnd="16dp">
 
-        <LinearLayout android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_alignParentStart="true" android:gravity="center_vertical" android:orientation="vertical">
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_alignParentStart="true"
+            android:gravity="center_vertical"
+            android:orientation="vertical">
 
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="serif" android:text="ChaChix" android:textColor="#9F254E" android:textSize="23sp" android:textStyle="bold" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="serif"
+                android:text="ChaChix"
+                android:textColor="#9F254E"
+                android:textSize="22sp"
+                android:textStyle="bold" />
 
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:letterSpacing="0.2" android:text="ADMIN INVENTORY" android:textColor="#9B7181" android:textSize="10sp" android:textStyle="bold" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:letterSpacing="0.16"
+                android:text="ADMIN CONSOLE"
+                android:textColor="#8D6E7B"
+                android:textSize="9sp"
+                android:textStyle="bold" />
         </LinearLayout>
 
-        <TextView android:id="@+id/admin_logout" android:layout_width="wrap_content" android:layout_height="44dp" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:background="?attr/selectableItemBackground" android:clickable="true" android:focusable="true" android:gravity="center" android:paddingStart="12dp" android:paddingEnd="12dp" android:text="Logout" android:textColor="#C63A65" android:textSize="13sp" android:textStyle="bold" android:minHeight="48dp" android:foreground="@drawable/p5f_touch_feedback" />
+        <TextView
+            android:id="@+id/admin_logout"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:background="@drawable/admin_v2_logout_pill"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="@drawable/p5f_touch_feedback"
+            android:gravity="center"
+            android:minHeight="36dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:text="Logout"
+            android:textColor="#9F254E"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_alignParentBottom="true"
+            android:background="#F2E4E9" />
     </RelativeLayout>
 
-    <ScrollView android:id="@+id/admin_scroll" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_above="@id/admin_bottom_nav" android:layout_below="@id/admin_header" android:fillViewport="true" android:scrollbars="none">
+    <!-- Scrollable Console Content -->
+    <ScrollView
+        android:id="@+id/admin_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/admin_bottom_nav"
+        android:layout_below="@id/admin_header"
+        android:fillViewport="true"
+        android:scrollbars="none">
 
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingStart="16dp" android:paddingTop="18dp" android:paddingEnd="16dp" android:paddingBottom="24dp">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingTop="14dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="24dp">
 
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Hello, Admin!" android:textColor="#482236" android:textSize="23sp" android:textStyle="bold" />
+            <!-- Inventory Hero Card (Inventory tab only) -->
+            <RelativeLayout
+                android:id="@+id/admin_overview_card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/admin_v2_hero_bg"
+                android:elevation="3dp"
+                android:minHeight="138dp"
+                android:paddingStart="20dp"
+                android:paddingTop="18dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="18dp">
 
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Manage your fragrance stock" android:textColor="#8D7781" android:textSize="13sp" />
+                <ImageView
+                    android:layout_width="76dp"
+                    android:layout_height="96dp"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:alpha="0.92"
+                    android:contentDescription="Perfume bottle"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/product1" />
 
-            <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/atelier_admin_strip" android:layout_width="match_parent" android:layout_height="118dp" android:layout_marginTop="17dp" android:layout_marginBottom="0dp" android:paddingStart="18dp" android:paddingEnd="14dp" android:paddingTop="14dp" android:paddingBottom="14dp" android:background="@drawable/atelier_admin_editorial">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginEnd="88dp"
+                    android:orientation="vertical">
 
-    <ImageView android:id="@+id/atelier_admin_feature_photo" android:layout_width="78dp" android:layout_height="match_parent" android:layout_alignParentEnd="true" android:adjustViewBounds="true" android:background="@drawable/atelier_product_image" android:contentDescription="Featured Chachix perfume" android:padding="6dp" android:scaleType="fitCenter" android:src="@drawable/product2" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:letterSpacing="0.12"
+                        android:text="CATALOG OVERVIEW"
+                        android:textColor="#F8D8E3"
+                        android:textSize="10sp"
+                        android:textStyle="bold" />
 
-    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:layout_toStartOf="@id/atelier_admin_feature_photo" android:layout_marginEnd="14dp" android:orientation="vertical" android:gravity="center_vertical">
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="CHACHIX  /  STORE MANAGEMENT" android:textStyle="bold" android:letterSpacing="0.07" android:textColor="#9D4562" android:textSize="10sp" />
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:fontFamily="serif" android:text="Your store, at a glance" android:textStyle="bold" android:textColor="#4C293B" android:textSize="22sp" android:maxLines="2" />
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Track stock, manage scents and stay organized." android:textColor="#805566" android:textSize="11sp" android:maxLines="2" />
-    </LinearLayout>
-</RelativeLayout><RelativeLayout android:id="@+id/admin_overview_card" android:layout_width="match_parent" android:layout_height="149dp" android:layout_marginTop="18dp" android:background="@drawable/atelier_admin_overview_v3" android:elevation="2dp" android:padding="20dp" android:minHeight="135dp">
+                    <TextView
+                        android:id="@+id/admin_total_products"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="0"
+                        android:textColor="#FFFFFF"
+                        android:textSize="34sp"
+                        android:textStyle="bold" />
 
-                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentStart="true" android:layout_centerVertical="true" android:orientation="vertical">
+                    <TextView
+                        android:id="@+id/admin_total_variants_subtitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Fragrances in your catalog"
+                        android:textColor="#FBE6ED"
+                        android:textSize="12sp" />
 
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="TOTAL PRODUCTS" android:textColor="#FFF4F7" android:textSize="11sp" android:textStyle="bold" />
-
-                    <TextView android:id="@+id/admin_total_products" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="0" android:textColor="#FFFFFF" android:textSize="40sp" android:textStyle="bold" />
-
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Products in your inventory" android:textColor="#FFF4F7" android:textSize="12sp" />
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/admin_add_product"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:layout_marginTop="12dp"
+                        android:background="@drawable/admin_v2_hero_btn"
+                        android:backgroundTint="@null"
+                        android:foreground="@drawable/p5f_touch_feedback"
+                        android:minHeight="36dp"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="16dp"
+                        android:text="+ Initialize Catalog"
+                        android:textAllCaps="false"
+                        android:textColor="#FFFFFF"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
                 </LinearLayout>
-
-                <ImageView android:layout_width="92dp" android:layout_height="112dp" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:contentDescription="Perfume bottle" android:src="@drawable/product1" android:scaleType="fitCenter" />
             </RelativeLayout>
 
-            <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/atelier_admin_health_header" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:layout_marginBottom="10dp" android:orientation="vertical">
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="serif" android:text="Stock health" android:textColor="#4D2C3B" android:textSize="22sp" android:textStyle="bold" />
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="A quick view of fragrance availability" android:textColor="#927A82" android:textSize="11sp" />
-</LinearLayout><LinearLayout android:id="@+id/admin_stock_summary" android:layout_width="match_parent" android:layout_height="125dp" android:layout_marginTop="0dp" android:orientation="horizontal">
+            <!-- Stock Health Header (Inventory tab only) -->
+            <LinearLayout
+                android:id="@+id/atelier_admin_health_header"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="8dp"
+                android:orientation="vertical">
 
-                <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginEnd="5dp" android:layout_weight="1" android:background="@drawable/atelier_admin_in_stock" android:gravity="center" android:orientation="vertical" android:padding="10dp">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Stock Health"
+                    android:textColor="#421E32"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
 
-                    <TextView android:id="@+id/atelier_admin_dot_in_stock" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="â—" android:textSize="12sp" android:textColor="#3B9871" /><TextView android:id="@+id/admin_in_stock" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="0" android:textColor="#247654" android:textSize="29sp" android:textStyle="bold" /><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="In stock" android:textColor="#366C56" android:textSize="11sp" />
+            <!-- Stock Health 3-Card KPI Row (Inventory tab only) -->
+            <LinearLayout
+                android:id="@+id/admin_stock_summary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
 
-                    
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="96dp"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/admin_v2_kpi_instock"
+                    android:gravity="center_vertical"
+                    android:orientation="vertical"
+                    android:paddingStart="12dp"
+                    android:paddingTop="10dp"
+                    android:paddingEnd="10dp"
+                    android:paddingBottom="10dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="●"
+                        android:textColor="#41966E"
+                        android:textSize="11sp" />
+
+                    <TextView
+                        android:id="@+id/admin_in_stock"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="0"
+                        android:textColor="#235F43"
+                        android:textSize="24sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="In Stock"
+                        android:textColor="#4C7462"
+                        android:textSize="11sp" />
                 </LinearLayout>
 
-                <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="5dp" android:layout_marginEnd="5dp" android:layout_weight="1" android:background="@drawable/atelier_admin_low_stock" android:gravity="center" android:orientation="vertical" android:padding="10dp">
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="96dp"
+                    android:layout_marginStart="3dp"
+                    android:layout_marginEnd="3dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/admin_v2_kpi_lowstock"
+                    android:gravity="center_vertical"
+                    android:orientation="vertical"
+                    android:paddingStart="12dp"
+                    android:paddingTop="10dp"
+                    android:paddingEnd="10dp"
+                    android:paddingBottom="10dp">
 
-                    <TextView android:id="@+id/atelier_admin_dot_low_stock" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="â—" android:textSize="12sp" android:textColor="#D79E3F" /><TextView android:id="@+id/admin_low_stock" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="0" android:textColor="#9E621C" android:textSize="29sp" android:textStyle="bold" /><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Low stock" android:textColor="#916B39" android:textSize="11sp" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="●"
+                        android:textColor="#E3A33B"
+                        android:textSize="11sp" />
 
-                    
+                    <TextView
+                        android:id="@+id/admin_low_stock"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="0"
+                        android:textColor="#8A5714"
+                        android:textSize="24sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Low Stock"
+                        android:textColor="#8E6D3B"
+                        android:textSize="11sp" />
                 </LinearLayout>
 
-                <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="5dp" android:layout_weight="1" android:background="@drawable/atelier_admin_out_stock" android:gravity="center" android:orientation="vertical" android:padding="10dp">
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="96dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/admin_v2_kpi_outstock"
+                    android:gravity="center_vertical"
+                    android:orientation="vertical"
+                    android:paddingStart="12dp"
+                    android:paddingTop="10dp"
+                    android:paddingEnd="10dp"
+                    android:paddingBottom="10dp">
 
-                    <TextView android:id="@+id/atelier_admin_dot_out_stock" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="â—" android:textSize="12sp" android:textColor="#D97186" /><TextView android:id="@+id/admin_out_stock" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="0" android:textColor="#B63D5D" android:textSize="29sp" android:textStyle="bold" /><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Out of stock" android:textColor="#98606D" android:textSize="11sp" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="●"
+                        android:textColor="#C83B63"
+                        android:textSize="11sp" />
 
-                    
+                    <TextView
+                        android:id="@+id/admin_out_stock"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="0"
+                        android:textColor="#9F254E"
+                        android:textSize="24sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Out of Stock"
+                        android:textColor="#8D5869"
+                        android:textSize="11sp" />
                 </LinearLayout>
             </LinearLayout>
 
-            <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/atelier_admin_tools_header" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:layout_marginBottom="7dp" android:orientation="vertical">
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="serif" android:text="Manage inventory" android:textColor="#4D2C3B" android:textSize="22sp" android:textStyle="bold" />
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Add fragrances, search products and filter stock." android:textColor="#927A82" android:textSize="11sp" />
-</LinearLayout><androidx.appcompat.widget.AppCompatButton android:id="@+id/admin_add_product" android:layout_width="match_parent" android:layout_height="55dp" android:layout_marginTop="16dp" android:background="@drawable/p5e_action_primary" android:backgroundTint="@null" android:text="+  Add new product" android:textColor="#FFFFFF" android:textSize="15sp" android:textStyle="bold" android:minHeight="54dp" android:foreground="@drawable/p5f_touch_feedback" />
+            <!-- Orders at a Glance 3-Card KPI Row (Orders tab only) -->
+            <LinearLayout
+                android:id="@+id/p5e_order_overview"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="vertical">
 
-            <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/p5e_order_overview" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:orientation="vertical">
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="serif" android:text="Orders at a glance" android:textColor="#462738" android:textSize="21sp" android:textStyle="bold" />
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="Live summary of up to 100 most recent COD orders" android:textColor="#806D78" android:textSize="11sp" />
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal">
-        <LinearLayout android:layout_width="0dp" android:layout_height="110dp" android:layout_weight="1" android:layout_marginEnd="5dp" android:background="@drawable/p5e_kpi_pending" android:gravity="center" android:orientation="vertical" android:padding="8dp">
-            <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_receipt" android:tint="#AD7B34" android:contentDescription="Pending orders" />
-            <TextView android:id="@+id/p5e_orders_pending" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="0" android:textColor="#6B4B25" android:textSize="24sp" android:textStyle="bold" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Pending" android:textColor="#806D78" android:textSize="11sp" />
-        </LinearLayout>
-        <LinearLayout android:layout_width="0dp" android:layout_height="110dp" android:layout_weight="1" android:layout_marginStart="5dp" android:layout_marginEnd="5dp" android:background="@drawable/p5e_kpi_active" android:gravity="center" android:orientation="vertical" android:padding="8dp">
-            <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_delivery" android:tint="#6660A0" android:contentDescription="Confirmed or shipped orders" />
-            <TextView android:id="@+id/p5e_orders_active" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="0" android:textColor="#4D4782" android:textSize="24sp" android:textStyle="bold" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="In progress" android:textColor="#806D78" android:textSize="11sp" />
-        </LinearLayout>
-        <LinearLayout android:layout_width="0dp" android:layout_height="110dp" android:layout_weight="1" android:layout_marginStart="5dp" android:background="@drawable/p5e_kpi_delivered" android:gravity="center" android:orientation="vertical" android:padding="8dp">
-            <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_rating" android:tint="#418367" android:contentDescription="Delivered orders" />
-            <TextView android:id="@+id/p5e_orders_delivered" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="0" android:textColor="#276349" android:textSize="24sp" android:textStyle="bold" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Delivered" android:textColor="#806D78" android:textSize="11sp" />
-        </LinearLayout>
-    </LinearLayout>
-</LinearLayout><androidx.appcompat.widget.AppCompatEditText android:id="@+id/admin_search" android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginTop="18dp" android:background="@drawable/p5e_search" android:drawableStart="@android:drawable/ic_menu_search" android:drawablePadding="10dp" android:drawableTint="#C9446C" android:hint="Search products" android:inputType="text" android:paddingStart="14dp" android:paddingEnd="14dp" android:singleLine="true" android:textColor="#482236" android:textColorHint="#9B8992" android:textSize="14sp" android:minHeight="50dp" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Orders at a Glance"
+                    android:textColor="#421E32"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
 
-            <HorizontalScrollView android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginTop="10dp" android:scrollbars="none">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
 
-                <LinearLayout android:layout_width="wrap_content" android:layout_height="match_parent" android:gravity="center_vertical" android:orientation="horizontal">
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="92dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/admin_v2_kpi_pending"
+                        android:gravity="center_vertical"
+                        android:orientation="vertical"
+                        android:paddingStart="12dp"
+                        android:paddingTop="10dp"
+                        android:paddingEnd="10dp"
+                        android:paddingBottom="10dp">
 
-                    <TextView android:id="@+id/admin_filter_all" android:layout_width="wrap_content" android:layout_height="34dp" android:background="@drawable/cart_selected_nav" android:gravity="center" android:paddingStart="16dp" android:paddingEnd="16dp" android:text="All" android:textColor="#C63A65" android:textSize="12sp" android:textStyle="bold" android:minHeight="48dp" android:foreground="@drawable/p5f_touch_feedback" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="●"
+                            android:textColor="#E3A33B"
+                            android:textSize="11sp" />
 
-                    <TextView android:id="@+id/admin_filter_low" android:layout_width="wrap_content" android:layout_height="34dp" android:layout_marginStart="8dp" android:background="@drawable/bg_white_card" android:gravity="center" android:paddingStart="16dp" android:paddingEnd="16dp" android:text="Low stock" android:textColor="#6D5862" android:textSize="12sp" android:minHeight="48dp" android:foreground="@drawable/p5f_touch_feedback" />
+                        <TextView
+                            android:id="@+id/p5e_orders_pending"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="0"
+                            android:textColor="#421E32"
+                            android:textSize="24sp"
+                            android:textStyle="bold" />
 
-                    <TextView android:id="@+id/admin_filter_out" android:layout_width="wrap_content" android:layout_height="34dp" android:layout_marginStart="8dp" android:background="@drawable/bg_white_card" android:gravity="center" android:paddingStart="16dp" android:paddingEnd="16dp" android:text="Out of stock" android:textColor="#6D5862" android:textSize="12sp" android:minHeight="48dp" android:foreground="@drawable/p5f_touch_feedback" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Pending"
+                            android:textColor="#856B77"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="92dp"
+                        android:layout_marginStart="3dp"
+                        android:layout_marginEnd="3dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/admin_v2_kpi_progress"
+                        android:gravity="center_vertical"
+                        android:orientation="vertical"
+                        android:paddingStart="12dp"
+                        android:paddingTop="10dp"
+                        android:paddingEnd="10dp"
+                        android:paddingBottom="10dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="●"
+                            android:textColor="#6D66AC"
+                            android:textSize="11sp" />
+
+                        <TextView
+                            android:id="@+id/p5e_orders_active"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="0"
+                            android:textColor="#421E32"
+                            android:textSize="24sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="In Progress"
+                            android:textColor="#856B77"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="92dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/admin_v2_kpi_delivered"
+                        android:gravity="center_vertical"
+                        android:orientation="vertical"
+                        android:paddingStart="12dp"
+                        android:paddingTop="10dp"
+                        android:paddingEnd="10dp"
+                        android:paddingBottom="10dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="●"
+                            android:textColor="#41966E"
+                            android:textSize="11sp" />
+
+                        <TextView
+                            android:id="@+id/p5e_orders_delivered"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="0"
+                            android:textColor="#421E32"
+                            android:textSize="24sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Delivered"
+                            android:textColor="#856B77"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Pill Search Input -->
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/admin_search"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/admin_v2_search"
+                android:drawableStart="@android:drawable/ic_menu_search"
+                android:drawablePadding="10dp"
+                android:drawableTint="#9B7584"
+                android:hint="Search orders, customer, or status"
+                android:inputType="text"
+                android:minHeight="46dp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:singleLine="true"
+                android:textColor="#421E32"
+                android:textColorHint="#9B8690"
+                android:textSize="13sp" />
+
+            <!-- Pill Filter Chips -->
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingTop="2dp"
+                    android:paddingBottom="2dp">
+
+                    <TextView
+                        android:id="@+id/admin_filter_all"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:background="@drawable/admin_v2_filter_active"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="@drawable/p5f_touch_feedback"
+                        android:gravity="center"
+                        android:paddingStart="18dp"
+                        android:paddingEnd="18dp"
+                        android:text="All Orders"
+                        android:textColor="#FFFFFF"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/admin_filter_low"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:layout_marginStart="8dp"
+                        android:background="@drawable/admin_v2_filter_idle"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="@drawable/p5f_touch_feedback"
+                        android:gravity="center"
+                        android:paddingStart="18dp"
+                        android:paddingEnd="18dp"
+                        android:text="Pending"
+                        android:textColor="#5E4250"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/admin_filter_out"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:layout_marginStart="8dp"
+                        android:background="@drawable/admin_v2_filter_idle"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="@drawable/p5f_touch_feedback"
+                        android:gravity="center"
+                        android:paddingStart="18dp"
+                        android:paddingEnd="18dp"
+                        android:text="Shipped"
+                        android:textColor="#5E4250"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
                 </LinearLayout>
             </HorizontalScrollView>
 
-            <RelativeLayout android:id="@+id/admin_inventory_heading" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="14dp">
+            <!-- Section Heading + Status Count Pill -->
+            <RelativeLayout
+                android:id="@+id/admin_inventory_heading"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="10dp"
+                android:minHeight="32dp">
 
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:text="Inventory" android:textColor="#482236" android:textSize="18sp" android:textStyle="bold" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:text="Customer COD Orders"
+                    android:textColor="#421E32"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
 
-                <TextView android:id="@+id/admin_status" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_alignParentEnd="true" android:gravity="center" android:text="Loading..." android:textColor="#7A5D6E" android:textSize="11sp" android:maxLines="2" android:ellipsize="end" android:background="@drawable/p5f_loading_panel" android:paddingStart="8dp" android:paddingEnd="8dp" android:minHeight="30dp" />
+                <TextView
+                    android:id="@+id/admin_status"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:background="@drawable/admin_v2_status_count"
+                    android:ellipsize="end"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:paddingStart="10dp"
+                    android:paddingTop="4dp"
+                    android:paddingEnd="10dp"
+                    android:paddingBottom="4dp"
+                    android:text="Loading..."
+                    android:textColor="#7D5C6B"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
             </RelativeLayout>
 
-            <LinearLayout android:id="@+id/admin_product_list" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingBottom="16dp" />
+            <!-- Dynamic Order / Inventory Cards -->
+            <LinearLayout
+                android:id="@+id/admin_product_list"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingBottom="16dp" />
         </LinearLayout>
     </ScrollView>
 
-    <RelativeLayout android:id="@+id/admin_bottom_nav" android:layout_width="match_parent" android:layout_height="72dp" android:layout_alignParentBottom="true" android:background="@drawable/p5e_nav" android:elevation="8dp">
+    <!-- Bottom Navigation -->
+    <RelativeLayout
+        android:id="@+id/admin_bottom_nav"
+        android:layout_width="match_parent"
+        android:layout_height="68dp"
+        android:layout_alignParentBottom="true"
+        android:background="#FFFFFF"
+        android:elevation="8dp">
 
-        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:paddingStart="4dp" android:paddingEnd="4dp">
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_alignParentTop="true"
+            android:background="#F0E2E7" />
 
-            <TextView android:id="@+id/admin_nav_dashboard" style="@style/AdminNavigationItem" android:drawableTop="@drawable/ic_home" android:text="Home" android:textColor="#C63A65" android:minHeight="48dp" android:foreground="@drawable/p5f_touch_feedback" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp">
 
-            <TextView android:id="@+id/admin_nav_inventory" style="@style/AdminNavigationItem" android:drawableTop="@drawable/ic_gift" android:text="Inventory" android:minHeight="48dp" android:foreground="@drawable/p5f_touch_feedback" />
+            <TextView
+                android:id="@+id/admin_nav_dashboard"
+                style="@style/AdminNavigationItem"
+                android:drawableTop="@drawable/ic_receipt"
+                android:foreground="@drawable/p5f_touch_feedback"
+                android:minHeight="48dp"
+                android:text="Orders"
+                android:textColor="#B8325E" />
 
-            <TextView android:id="@+id/admin_nav_analytics" style="@style/AdminNavigationItem" android:drawableTop="@drawable/ic_rating" android:text="Stats" android:minHeight="48dp" android:foreground="@drawable/p5f_touch_feedback" />
+            <TextView
+                android:id="@+id/admin_nav_inventory"
+                style="@style/AdminNavigationItem"
+                android:drawableTop="@drawable/ic_gift"
+                android:foreground="@drawable/p5f_touch_feedback"
+                android:minHeight="48dp"
+                android:text="Inventory" />
 
-            <TextView android:id="@+id/admin_nav_alerts" style="@style/AdminNavigationItem" android:drawableTop="@drawable/ic_bell" android:text="Alerts" android:minHeight="48dp" android:foreground="@drawable/p5f_touch_feedback" />
+            <TextView
+                android:id="@+id/admin_nav_analytics"
+                style="@style/AdminNavigationItem"
+                android:drawableTop="@drawable/ic_rating"
+                android:foreground="@drawable/p5f_touch_feedback"
+                android:minHeight="48dp"
+                android:text="Stats" />
 
-            <TextView android:id="@+id/admin_nav_profile" style="@style/AdminNavigationItem" android:drawableTop="@drawable/ic_profile" android:text="Account" android:minHeight="48dp" android:foreground="@drawable/p5f_touch_feedback" />
+            <TextView
+                android:id="@+id/admin_nav_alerts"
+                style="@style/AdminNavigationItem"
+                android:drawableTop="@drawable/ic_bell"
+                android:foreground="@drawable/p5f_touch_feedback"
+                android:minHeight="48dp"
+                android:text="Alerts" />
+
+            <TextView
+                android:id="@+id/admin_nav_profile"
+                style="@style/AdminNavigationItem"
+                android:drawableTop="@drawable/ic_profile"
+                android:foreground="@drawable/p5f_touch_feedback"
+                android:minHeight="48dp"
+                android:text="Account" />
         </LinearLayout>
     </RelativeLayout>
 </RelativeLayout>

@@ -2,8 +2,11 @@ package com.example.chachix;
 
 import android.content.res.ColorStateList;
 import android.graphics.Color;
+import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
+import android.text.TextUtils;
+import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
@@ -21,14 +24,12 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Phase 5G: in-app, real-time admin alerts based on the EXISTING products listener.
- * No extra Firestore listener, push service, permissions, database writes or paid services.
- * Stock counts are per perfume size/variant, not per product.
+ * Compact, single-row real-time admin stock alert strip based on the existing products listener.
  */
 public final class ChachixAdminLowStockAlerts {
-    private static final int PLUM = Color.rgb(71, 44, 59);
-    private static final int MUTED = Color.rgb(116, 94, 104);
-    private static final int ROSE = Color.rgb(170, 68, 106);
+    private static final int PLUM = Color.rgb(66, 30, 50);
+    private static final int MUTED = Color.rgb(122, 98, 108);
+    private static final int ROSE = Color.rgb(184, 50, 94);
 
     private final Admin_dashboard activity;
     private final Runnable openLowStock;
@@ -36,8 +37,7 @@ public final class ChachixAdminLowStockAlerts {
     private final TextView alertsTab;
     private final LinearLayout banner;
     private final TextView symbol;
-    private final TextView heading;
-    private final TextView description;
+    private final TextView summaryLine;
     private final TextView review;
     private final int threshold;
     private final List<LowStockItem> issues = new ArrayList<>();
@@ -64,58 +64,50 @@ public final class ChachixAdminLowStockAlerts {
         LinearLayout scrollBody = (LinearLayout) first;
         banner = new LinearLayout(activity);
         banner.setOrientation(LinearLayout.HORIZONTAL);
-        banner.setGravity(android.view.Gravity.CENTER_VERTICAL);
-        banner.setPadding(dp(14), dp(13), dp(14), dp(13));
-        banner.setMinimumHeight(dp(76));
+        banner.setGravity(Gravity.CENTER_VERTICAL);
+        banner.setPadding(dp(12), dp(10), dp(12), dp(10));
+        banner.setMinimumHeight(dp(46));
         banner.setClickable(true);
         banner.setFocusable(true);
         banner.setOnClickListener(view -> showAlerts());
 
         symbol = new TextView(activity);
         symbol.setText("!");
-        symbol.setGravity(android.view.Gravity.CENTER);
-        symbol.setTextSize(17);
-        symbol.setTypeface(null, android.graphics.Typeface.BOLD);
-        LinearLayout.LayoutParams symbolParams = new LinearLayout.LayoutParams(dp(36), dp(36));
-        symbolParams.rightMargin = dp(12);
+        symbol.setGravity(Gravity.CENTER);
+        symbol.setTextSize(12);
+        symbol.setTypeface(null, Typeface.BOLD);
+        LinearLayout.LayoutParams symbolParams = new LinearLayout.LayoutParams(dp(24), dp(24));
+        symbolParams.rightMargin = dp(10);
         banner.addView(symbol, symbolParams);
 
-        LinearLayout textColumn = new LinearLayout(activity);
-        textColumn.setOrientation(LinearLayout.VERTICAL);
-        textColumn.setGravity(android.view.Gravity.CENTER_VERTICAL);
-        heading = new TextView(activity);
-        heading.setTextSize(15);
-        heading.setTextColor(PLUM);
-        heading.setTypeface(null, android.graphics.Typeface.BOLD);
-        textColumn.addView(heading);
-        description = new TextView(activity);
-        description.setTextSize(12);
-        description.setTextColor(MUTED);
-        description.setPadding(0, dp(3), 0, 0);
-        textColumn.addView(description);
-        banner.addView(textColumn, new LinearLayout.LayoutParams(0,
+        summaryLine = new TextView(activity);
+        summaryLine.setTextSize(12);
+        summaryLine.setTextColor(PLUM);
+        summaryLine.setMaxLines(2);
+        summaryLine.setEllipsize(TextUtils.TruncateAt.END);
+        banner.addView(summaryLine, new LinearLayout.LayoutParams(0,
                 ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
         review = new TextView(activity);
-        review.setText("VIEW");
-        review.setTextSize(10);
+        review.setText("View ›");
+        review.setTextSize(12);
         review.setTextColor(ROSE);
-        review.setGravity(android.view.Gravity.CENTER);
-        review.setTypeface(null, android.graphics.Typeface.BOLD);
-        review.setPadding(dp(9), dp(8), dp(9), dp(8));
-        LinearLayout.LayoutParams reviewParams = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        reviewParams.leftMargin = dp(6);
-        banner.addView(review, reviewParams);
+        review.setGravity(Gravity.CENTER);
+        review.setTypeface(null, Typeface.BOLD);
+        review.setPadding(dp(10), dp(4), dp(2), dp(4));
+        banner.addView(review, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         LinearLayout.LayoutParams bannerParams = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        bannerParams.topMargin = dp(14);
-        bannerParams.bottomMargin = dp(6);
-        // Insert beneath the existing greeting and subtitle without moving their view IDs.
-        scrollBody.addView(banner, Math.min(2, scrollBody.getChildCount()), bannerParams);
+        bannerParams.bottomMargin = dp(10);
+        scrollBody.addView(banner, 0, bannerParams);
         paint(0);
         refresh();
+    }
+
+    public void setVisible(boolean visible) {
+        banner.setVisibility(visible ? View.VISIBLE : View.GONE);
     }
 
     public void onProducts(List<DocumentSnapshot> products) {
@@ -135,7 +127,6 @@ public final class ChachixAdminLowStockAlerts {
             for (Map.Entry<?, ?> variant : ((Map<?, ?>) rawVariants).entrySet()) {
                 if (!(variant.getValue() instanceof Map)) continue;
                 Object stockRaw = ((Map<?, ?>) variant.getValue()).get("stock");
-                // Missing or malformed data is unknown, not falsely reported as 0.
                 if (!(stockRaw instanceof Number)) continue;
                 long stock = ((Number) stockRaw).longValue();
                 checkedCount++;
@@ -164,73 +155,67 @@ public final class ChachixAdminLowStockAlerts {
     private void refresh() {
         int total = lowCount + outCount;
         if (unavailable) {
-            heading.setText("Inventory alerts unavailable");
-            description.setText("Check your connection and Firestore permissions.");
-            review.setText("INFO");
+            summaryLine.setText("Inventory alerts unavailable · Check connection");
+            review.setText("Info ›");
             alertsTab.setText("Alerts");
             paint(1);
         } else if (!loaded) {
-            heading.setText("Checking inventory levels...");
-            description.setText("Alerts will appear after inventory loads.");
-            review.setText("INFO");
+            summaryLine.setText("Checking live inventory levels…");
+            review.setText("Info");
             alertsTab.setText("Alerts");
             paint(0);
         } else if (productCount == 0 || checkedCount == 0) {
-            heading.setText(productCount == 0 ? "No perfumes in inventory" : "Stock data not available");
-            description.setText(productCount == 0
-                    ? "Initialize your perfume catalog to monitor stock."
-                    : "No numeric stock values were found for the loaded variants.");
-            review.setText("INFO");
+            summaryLine.setText(productCount == 0
+                    ? "No fragrances yet · Initialize catalog in Inventory"
+                    : "Stock counts not available yet");
+            review.setText("View ›");
             alertsTab.setText("Alerts");
             paint(0);
         } else if (total == 0) {
-            heading.setText("Inventory looks healthy");
-            description.setText("No perfume sizes at or below " + threshold + " units.");
-            review.setText("VIEW");
+            summaryLine.setText("All perfume sizes are well stocked");
+            review.setText("View ›");
             alertsTab.setText("Alerts");
             paint(2);
         } else {
-            heading.setText(total + (total == 1 ? " size needs attention" : " sizes need attention"));
-            description.setText(lowCount + " low stock  |  " + outCount + " out of stock");
-            review.setText("VIEW");
-            alertsTab.setText("Alerts " + (total > 9 ? "9+" : String.valueOf(total)));
+            summaryLine.setText(total + (total == 1 ? " size needs attention · " : " sizes need attention · ")
+                    + lowCount + " low, " + outCount + " out");
+            review.setText("View ›");
+            alertsTab.setText("Alerts (" + (total > 9 ? "9+" : String.valueOf(total)) + ")");
             paint(outCount > 0 ? 3 : 1);
         }
-        banner.setContentDescription(heading.getText() + ". " + description.getText()
-                + ". Double tap to review stock alerts.");
+        banner.setContentDescription(summaryLine.getText() + ". Double tap to review stock alerts.");
         alertsTab.setContentDescription(total > 0 && loaded
                 ? "Inventory alerts, " + total + " affected perfume sizes"
                 : "Inventory alerts");
     }
 
     private void paint(int mode) {
-        int background = Color.rgb(252, 241, 245);
-        int stroke = Color.rgb(231, 197, 208);
+        int background = Color.rgb(253, 241, 245);
+        int stroke = Color.rgb(239, 207, 218);
         int accent = ROSE;
-        int bubble = Color.rgb(246, 220, 231);
+        int bubble = Color.rgb(249, 223, 232);
         if (mode == 0) {
-            background = Color.rgb(250, 248, 246);
-            stroke = Color.rgb(232, 223, 220);
+            background = Color.rgb(250, 246, 247);
+            stroke = Color.rgb(234, 222, 226);
             accent = MUTED;
-            bubble = Color.rgb(240, 234, 232);
+            bubble = Color.rgb(240, 232, 235);
         } else if (mode == 2) {
-            background = Color.rgb(236, 248, 242);
-            stroke = Color.rgb(192, 223, 206);
-            accent = Color.rgb(41, 116, 83);
-            bubble = Color.rgb(215, 238, 225);
+            background = Color.rgb(238, 248, 242);
+            stroke = Color.rgb(198, 228, 211);
+            accent = Color.rgb(42, 122, 86);
+            bubble = Color.rgb(216, 240, 226);
         } else if (mode == 3) {
-            background = Color.rgb(254, 241, 240);
-            stroke = Color.rgb(237, 194, 190);
-            accent = Color.rgb(169, 52, 67);
-            bubble = Color.rgb(251, 218, 218);
+            background = Color.rgb(254, 241, 243);
+            stroke = Color.rgb(241, 203, 212);
+            accent = Color.rgb(184, 50, 94);
+            bubble = Color.rgb(252, 220, 228);
         }
         banner.setBackground(new RippleDrawable(
-                ColorStateList.valueOf(0x228C506A), shape(background, stroke, 14), null));
+                ColorStateList.valueOf(0x229F254E), shape(background, stroke, 14), null));
         symbol.setBackground(shape(bubble, bubble, 50));
         symbol.setTextColor(accent);
-        symbol.setText(mode == 2 ? "\u2713" : mode == 0 ? "..." : "!");
+        symbol.setText(mode == 2 ? "\u2713" : mode == 0 ? "…" : "!");
         review.setTextColor(accent);
-        review.setBackground(shape(Color.WHITE, stroke, 50));
     }
 
     public void showAlerts() {
